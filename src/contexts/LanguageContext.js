@@ -1,6 +1,14 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 
+export const SUPPORTED_LANGS = ['en', 'fr', 'rw'];
+
+export const LANG_OPTIONS = [
+  { code: 'rw', label: 'Kinyarwanda', shortLabel: 'KINYARWANDA', flag: '🇷🇼' },
+  { code: 'en', label: 'English', shortLabel: 'ENGLISH', flag: '🇬🇧' },
+  { code: 'fr', label: 'Français', shortLabel: 'FRANÇAIS', flag: '🇫🇷' },
+];
+
 export const TRANSLATIONS = {
   en: {
     // Sidebar nav
@@ -98,6 +106,19 @@ export const TRANSLATIONS = {
     land_stat_countries: 'Countries Served',
     land_stat_delivery: 'Avg. Delivery Time',
     land_stat_compliant: 'Fully Compliant',
+
+    // Landing page — services (image cards)
+    land_services_tag: 'Our Services',
+    land_services_title: 'Every way to send and receive money',
+    land_services_subtitle: 'From digital wallets to cash pick-up — choose what works for you and your family.',
+    land_svc_fx_title: 'Foreign Exchange',
+    land_svc_fx_desc: 'Competitive rates with transparent fees when you convert currencies online or at our counters.',
+    land_svc_wallet_title: 'Mobile Wallet',
+    land_svc_wallet_desc: 'Track balances and transfers, pay out instantly, and manage your account securely from your phone.',
+    land_svc_cash_title: 'Cash Pick-up',
+    land_svc_cash_desc: 'Collect funds in cash at verified agents across Rwanda and our partner network.',
+    land_svc_bank_title: 'Bank Transfer',
+    land_svc_bank_desc: 'Send and receive directly to bank accounts with full traceability and regulatory compliance.',
 
     // Landing page — features
     land_why: 'Why Choose Us',
@@ -220,6 +241,19 @@ export const TRANSLATIONS = {
     land_stat_delivery: 'Délai moyen de livraison',
     land_stat_compliant: 'Entièrement conforme',
 
+    // Landing page — services (image cards)
+    land_services_tag: 'Nos services',
+    land_services_title: 'Toutes les façons d\'envoyer et de recevoir',
+    land_services_subtitle: 'Du portefeuille mobile au retrait en espèces — choisissez ce qui vous convient.',
+    land_svc_fx_title: 'Change de devises',
+    land_svc_fx_desc: 'Taux compétitifs et frais transparents pour vos conversions en ligne ou en agence.',
+    land_svc_wallet_title: 'Portefeuille mobile',
+    land_svc_wallet_desc: 'Suivez vos soldes et transferts, payez instantanément et gérez votre compte en toute sécurité.',
+    land_svc_cash_title: 'Retrait en espèces',
+    land_svc_cash_desc: 'Retirez vos fonds en cash chez nos agents vérifiés au Rwanda et dans notre réseau partenaire.',
+    land_svc_bank_title: 'Virement bancaire',
+    land_svc_bank_desc: 'Envoyez et recevez directement sur un compte bancaire avec traçabilité et conformité complètes.',
+
     // Landing page — features
     land_why: 'Pourquoi nous choisir',
     land_features_title: 'Conçu pour la diaspora africaine',
@@ -243,28 +277,174 @@ export const TRANSLATIONS = {
     cancel: 'Annuler',
     close: 'Fermer',
   },
+
+  rw: {
+    // Sidebar nav
+    nav_dashboard: 'Dashboard',
+    nav_send: 'Ohereza amafaranga',
+    nav_transfers: 'Kohereza',
+    nav_kyc: 'KYC',
+    nav_beneficiaries: 'Abakiriye',
+    nav_rates: 'Ibipimo',
+    nav_profile: 'Umwirondoro',
+    nav_clients: 'Abakiriya',
+    nav_commissions: 'Komisiyo',
+    nav_float: 'Float',
+    nav_users: 'Abakoresha',
+    nav_fraud: 'Uburiganya',
+    nav_aml: 'AML',
+    nav_flagged: 'Byashyizwe akamenyetso',
+    nav_analytics: 'Isesengura',
+    nav_reports: 'Raporo',
+    nav_audit: 'Inyandiko y\'igenzura',
+    nav_config: 'Iboneza',
+    nav_limits: 'Imipaka',
+    nav_overview: 'Incamake',
+    nav_kyc_review: 'Isuzuma rya KYC',
+
+    // TopBar
+    tb_profile: 'Umwirondoro',
+    tb_settings: 'Iboneza',
+    tb_logout: 'Gusohoka',
+
+    // Dashboard
+    dash_welcome: 'Murakaza neza',
+    dash_overview: 'Dore incamake y\'konti yawe',
+    dash_wallet: 'Amafaranga muri konti',
+    dash_completed: 'Byarangiye',
+    dash_pending: 'Bitegereje',
+    dash_kyc_status: 'Imiterere ya KYC',
+    dash_recent: 'Kohereza vuba aha',
+    dash_view_all: 'Reba byose',
+    dash_send_money: 'Ohereza amafaranga',
+    dash_kyc_title: 'uzuza isuzuma rya KYC',
+    dash_kyc_desc: 'Emeza umwirondoro wawe kugira ngo ubone imipaka yisumbuye yo kohereza n\'uburenganzira bwuzuye.',
+    dash_kyc_cta: 'Emeza ubu →',
+    dash_no_transfers: 'Nta kohereza urakoze.',
+    dash_send_first: 'Ohereza ubwa mbere',
+    dash_not_started: 'Ntibyatangiye',
+
+    // Profile
+    profile_title: 'Umwirondoro wanjye',
+    profile_personal: 'Amakuru yanjye',
+    profile_security: 'Umutekano',
+    profile_name: 'Amazina yuzuye',
+    profile_email: 'Imeyili',
+    profile_phone: 'Telefone',
+    profile_country: 'Igihugu',
+    profile_role: 'Uruhare',
+    profile_since: 'Umunyamuryango kuva',
+    profile_edit: 'Hindura umwirondoro',
+    profile_save: 'Bika impinduka',
+    profile_saving: 'Birabikwa…',
+    profile_cancel: 'Hagarika',
+    profile_pw_title: 'Hindura ijambo ry\'ibanga',
+    profile_current_pw: 'Ijambo ry\'ibanga rya none',
+    profile_new_pw: 'Ijambo ry\'ibanga rishya',
+    profile_confirm_pw: 'Emeza ijambo ry\'ibanga rishya',
+    profile_update_pw: 'Vugurura ijambo ry\'ibanga',
+    profile_updating_pw: 'Biravugururwa…',
+    profile_google_pw: 'Kwinjira n\'ijambo ry\'ibanga ntibishoboka kuri konti za Google.',
+
+    // Landing page — nav
+    land_about: 'Ibyerekeye',
+    land_corridors: 'Inzira',
+    land_rates: 'Ibipimo',
+    land_contact: 'Twandikire',
+    land_become_agent: 'Ba umukozi',
+    land_login: 'Injira',
+    land_signup: 'Iyandikishe',
+
+    // Landing page — hero
+    land_tagline: 'Gushyigikira diaspora · Ubumwe mu kohereza',
+    land_hero_title: 'Ohereza amafaranga',
+    land_hero_sub_title: 'Byihuse kandi bifite umutekano',
+    land_hero_desc: 'Urubuga rwizewe rwo kohereza amafaranga mpuzamahanga mu Rwanda. Ibipimo byiza, gukurikirana mu gihe nyacyo, byagenzurwa neza.',
+    land_send_now: 'Ohereza ubu',
+    land_sign_in: 'Injira',
+
+    // Landing page — floating cards
+    land_transfer_vol: 'Umubare w\'amafaranga yoherejwe',
+    land_processed: 'Byakozwe buri mwaka',
+    land_success_rate: 'Igipimo cy\'intsinzi',
+    land_tx_success: 'Kohereza byagenze neza',
+
+    // Landing page — stats
+    land_stat_customers: 'Abakiriya bakora',
+    land_stat_countries: 'Ibihugu bikorwamo',
+    land_stat_delivery: 'Igihe cy\'ahoherereza',
+    land_stat_compliant: 'Byujuje amategeko',
+
+    // Landing page — services (image cards)
+    land_services_tag: 'Serivisi zacu',
+    land_services_title: 'Uburyo bwohereza no kwakira amafaranga',
+    land_services_subtitle: 'Kuva kuri mobile wallet kugeza ku gufata amafaranga mu ntoki — hitamo uburyo bukwiriye.',
+    land_svc_fx_title: 'Ivunjisha ry\'amafaranga',
+    land_svc_fx_desc: 'Ibipimo byiza n\'amafaranga asobanutse iyo uhinduye amafaranga kuri interineti cyangwa ku biro.',
+    land_svc_wallet_title: 'Mobile Wallet',
+    land_svc_wallet_desc: 'Kurikirana konti mu kohereza, wishyure byihuse, kandi ucunge konti yawe neza kuri telefone.',
+    land_svc_cash_title: 'Gufata amafaranga mu ntoki',
+    land_svc_cash_desc: 'Fata amafaranga mu ntoki ku bakozi bacu bemewe mu Rwanda n\'urubuga rw\'abafatanyabikorwa.',
+    land_svc_bank_title: 'Kohereza kuri banki',
+    land_svc_bank_desc: 'Ohereza no kwakira kuri konti za banki ufite uburenganzira bwo gukurikirana n\'amategeko.',
+
+    // Landing page — features
+    land_why: 'Impamvu yo guhitamo twe',
+    land_features_title: 'Byubatswe ku bw\'abanyarwanda baba hanze',
+    land_feat1_title: 'Kohereza byihuse',
+    land_feat1_desc: 'Kwishyura mobile money mu gihe nyacyo kuri MTN, Airtel n\'amabanki manini mu Afurika.',
+    land_feat2_title: 'Byagenzurwa kandi bifite umutekano',
+    land_feat2_desc: 'Ikigo cyemewe gifite KYC/AML yuzuye n\'ibanga ryuzuye.',
+    land_feat3_title: 'Ibipimo byiza by\'ivunjisha',
+    land_feat3_desc: 'Ibipimo by\'isoko n\'amafaranga asobanutse — nta mafaranga yihishe.',
+    land_feat4_title: 'Urusobe rw\'abakozi',
+    land_feat4_desc: 'Abakozi benshi bemewe mu Rwanda bafasha mu buryo bw\'imbere.',
+
+    // Landing page — CTA
+    land_cta_title: 'Tangira kohereza amafaranga uyu munsi',
+    land_cta_desc: 'Jya mu banyarwanda benshi bahisemo Ubuntu International Exchange buri munsi.',
+    land_cta_btn: 'Fungura konti yubuntu kwisanzuye',
+
+    // Common
+    loading: 'Birapakira…',
+    save: 'Bika',
+    cancel: 'Hagarika',
+    close: 'Funga',
+  },
 };
 
-const LanguageContext = createContext({ lang: 'en', t: TRANSLATIONS.en, toggleLang: () => {} });
+const LanguageContext = createContext({
+  lang: 'en',
+  t: TRANSLATIONS.en,
+  setLanguage: () => {},
+});
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState('en');
 
   useEffect(() => {
     const saved = localStorage.getItem('ubuntu-lang');
-    if (saved === 'fr' || saved === 'en') setLang(saved);
+    if (SUPPORTED_LANGS.includes(saved)) setLang(saved);
   }, []);
 
-  const toggleLang = () => {
-    setLang(l => {
-      const next = l === 'en' ? 'fr' : 'en';
-      localStorage.setItem('ubuntu-lang', next);
-      return next;
-    });
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const setLanguage = (code) => {
+    if (!SUPPORTED_LANGS.includes(code)) return;
+    setLang(code);
+    localStorage.setItem('ubuntu-lang', code);
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, t: TRANSLATIONS[lang], toggleLang }}>
+    <LanguageContext.Provider
+      value={{
+        lang,
+        t: TRANSLATIONS[lang] ?? TRANSLATIONS.en,
+        setLanguage,
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );

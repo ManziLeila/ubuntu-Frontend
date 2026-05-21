@@ -8,7 +8,7 @@ import { LanguageProvider } from '../contexts/LanguageContext';
 import GoogleProvider from '../components/GoogleProvider';
 
 export const metadata = {
-  title: 'GlobalTransact — International Money Transfers',
+  title: 'Ubuntu International Exchange Ltd — International Money Transfers',
   description: 'Send money across borders fast, safe, and affordable.',
 };
 

@@ -2,10 +2,12 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Globe2, ShieldCheck, Zap, Users, Sun, Moon, Menu, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useLang } from '../contexts/LanguageContext';
+import LanguageSelect from '../components/LanguageSelect';
 import Footer from '../components/layout/Footer';
 
 const ROLE_DASHBOARDS = {
@@ -79,7 +81,7 @@ function LogoBadge({ size = 44, gold }) {
 export default function LandingPage() {
   const { user, isLoading } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { lang, t, toggleLang } = useLang();
+  const { t } = useLang();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,6 +118,8 @@ export default function LandingPage() {
         .card-float  { animation: float 5s ease-in-out infinite }
         .card-float2 { animation: float 6s 1.2s ease-in-out infinite }
         .feat-card   { transition: border-color .2s ease, transform .2s ease }
+        .svc-card    { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 
         /* Nav links — hide on mobile */
         .nav-links { display: flex; }
@@ -134,6 +138,7 @@ export default function LandingPage() {
           .hamburger { display: flex !important; }
           .float-card { display: none !important; }
           .stats-grid { grid-template-columns: repeat(2,1fr) !important; gap: 0 !important; }
+          .services-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
         }
 
         @media (max-width: 480px) {
@@ -143,6 +148,7 @@ export default function LandingPage() {
           .pills-wrap { flex-wrap: wrap !important; }
           .cta-section { margin: 0 16px 64px !important; padding: 48px 24px !important; }
           .feat-section { padding: 64px 20px !important; }
+          .svc-section { padding: 64px 20px !important; }
           .nav-pad { padding: 0 16px !important; }
         }
       `}</style>
@@ -161,7 +167,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Desktop nav links */}
+          {/* Desktop nav links + languages (same style) */}
           <div className="nav-links" style={{ alignItems: 'center', gap: 32 }}>
             {[t.land_about, t.land_corridors, t.land_rates, t.land_contact].map(l => (
               <a key={l} href="#" style={{ fontSize: 14, color: C.linkColor, textDecoration: 'none', fontWeight: 500, transition: 'color .15s' }}
@@ -169,14 +175,14 @@ export default function LandingPage() {
                 onMouseOut={e => e.currentTarget.style.color = C.linkColor}
               >{l}</a>
             ))}
+            <div style={{ width: 1, height: 18, background: C.navBdr, flexShrink: 0 }} />
+            <div style={{ ['--lang-color']: C.linkColor, ['--lang-color-active']: C.gold }}>
+              <LanguageSelect />
+            </div>
           </div>
 
           {/* Desktop right controls */}
-          <div className="nav-auth" style={{ alignItems: 'center', gap: 8 }}>
-            <button onClick={toggleLang}
-              style={{ padding: '5px 12px', borderRadius: 8, border: `1.5px solid ${C.goldBdr}`, background: C.goldPale, cursor: 'pointer', fontSize: 12, fontWeight: 800, color: C.gold }}>
-              {lang === 'en' ? 'FR' : 'EN'}
-            </button>
+          <div className="nav-auth" style={{ alignItems: 'center', gap: 12 }}>
             <button onClick={toggleTheme}
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: '50%', border: `1.5px solid ${C.goldBdr}`, background: C.goldPale, cursor: 'pointer', color: C.gold }}>
               {isDark ? <Sun size={15} /> : <Moon size={15} />}
@@ -188,10 +194,9 @@ export default function LandingPage() {
 
           {/* Mobile: toggles + hamburger */}
           <div className="hamburger" style={{ alignItems: 'center', gap: 8 }}>
-            <button onClick={toggleLang}
-              style={{ padding: '4px 10px', borderRadius: 7, border: `1.5px solid ${C.goldBdr}`, background: C.goldPale, cursor: 'pointer', fontSize: 11, fontWeight: 800, color: C.gold }}>
-              {lang === 'en' ? 'FR' : 'EN'}
-            </button>
+            <div style={{ ['--lang-color']: C.linkColor, ['--lang-color-active']: C.gold }}>
+              <LanguageSelect compact />
+            </div>
             <button onClick={toggleTheme}
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: '50%', border: `1.5px solid ${C.goldBdr}`, background: C.goldPale, cursor: 'pointer', color: C.gold }}>
               {isDark ? <Sun size={14} /> : <Moon size={14} />}
@@ -206,6 +211,9 @@ export default function LandingPage() {
         {/* Mobile dropdown menu */}
         {menuOpen && (
           <div style={{ position: 'fixed', top: 70, left: 0, right: 0, zIndex: 49, background: C.mobileMenu, borderBottom: `1px solid ${C.navBdr}`, padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 4, boxShadow: '0 8px 24px rgba(0,0,0,.12)' }}>
+            <div style={{ padding: '12px 0', borderBottom: `1px solid ${C.navBdr}`, ['--lang-color']: C.linkColor, ['--lang-color-active']: C.gold }}>
+              <LanguageSelect />
+            </div>
             {[t.land_about, t.land_corridors, t.land_rates, t.land_contact].map(l => (
               <a key={l} href="#" onClick={() => setMenuOpen(false)}
                 style={{ fontSize: 15, color: C.linkColor, textDecoration: 'none', fontWeight: 500, padding: '10px 0', borderBottom: `1px solid ${C.navBdr}` }}>{l}</a>
@@ -308,6 +316,60 @@ export default function LandingPage() {
                 <div style={{ fontSize: 'clamp(22px,4vw,30px)', fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>{val}</div>
                 <div style={{ fontSize: 12, color: C.gold, marginTop: 6, fontWeight: 700 }}>{label}</div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── SERVICES (promo images) ── */}
+        <section className="svc-section" style={{ maxWidth: 1100, margin: '0 auto', padding: '80px 24px' }}>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_services_tag}</div>
+            <h2 style={{ fontSize: 'clamp(24px,4vw,40px)', fontWeight: 900, color: C.text, margin: '0 0 14px', lineHeight: 1.15 }}>{t.land_services_title}</h2>
+            <p style={{ fontSize: 'clamp(14px,2vw,16px)', color: C.textSub, margin: 0, maxWidth: 560, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.65 }}>{t.land_services_subtitle}</p>
+          </div>
+          <div className="services-grid">
+            {[
+              { src: '/services/foreign-exchange.png', title: t.land_svc_fx_title, desc: t.land_svc_fx_desc },
+              { src: '/services/mobile-wallet.png', title: t.land_svc_wallet_title, desc: t.land_svc_wallet_desc },
+              { src: '/services/cash-pickup.png', title: t.land_svc_cash_title, desc: t.land_svc_cash_desc },
+              { src: '/services/bank-transfer.png', title: t.land_svc_bank_title, desc: t.land_svc_bank_desc },
+            ].map(({ src, title, desc }) => (
+              <article
+                key={src}
+                className="svc-card"
+                style={{
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  border: `1.5px solid ${C.cardBdr}`,
+                  background: C.cardBg,
+                  boxShadow: C.cardShadow,
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.borderColor = C.gold;
+                  e.currentTarget.style.transform = 'translateY(-6px)';
+                  e.currentTarget.style.boxShadow = `0 20px 48px ${isDark ? 'rgba(0,0,0,.35)' : 'rgba(22,33,64,.12)'}`;
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.borderColor = C.cardBdr;
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = C.cardShadow;
+                }}
+              >
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', background: isDark ? '#0a1628' : '#eef3ff' }}>
+                  <Image
+                    src={src}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    style={{ objectFit: 'cover', objectPosition: 'center' }}
+                    priority={src.includes('foreign-exchange')}
+                  />
+                </div>
+                <div style={{ padding: '22px 24px 26px' }}>
+                  <h3 style={{ fontSize: 18, fontWeight: 800, color: C.text, margin: '0 0 10px', lineHeight: 1.2 }}>{title}</h3>
+                  <p style={{ fontSize: 14, color: C.textSub, lineHeight: 1.65, margin: 0 }}>{desc}</p>
+                </div>
+              </article>
             ))}
           </div>
         </section>
