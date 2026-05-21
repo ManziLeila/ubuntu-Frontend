@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import LogoBadge from '../brand/LogoBadge';
 
 const COLS = [
   {
@@ -40,7 +41,7 @@ export default function Footer() {
           {/* Brand col */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg,#c9a870,#f0e2c4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 12, color: '#07111f', flexShrink: 0 }}>UI</div>
+              <LogoBadge size={40} gold="#c9a870" />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#f0e2c4', lineHeight: 1.2 }}>Ubuntu International</div>
                 <div style={{ fontSize: 10, color: '#c9a870', letterSpacing: '.04em' }}>Exchange Ltd</div>

@@ -9,6 +9,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useLang } from '../contexts/LanguageContext';
 import LanguageSelect from '../components/LanguageSelect';
 import Footer from '../components/layout/Footer';
+import LogoBadge from '../components/brand/LogoBadge';
 
 const ROLE_DASHBOARDS = {
   client: '/client/dashboard',
@@ -70,14 +71,6 @@ const DARK = {
   mobileMenu:'#0a1628',
 };
 
-function LogoBadge({ size = 44, gold }) {
-  return (
-    <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, border: `2px solid ${gold}`, boxShadow: `0 0 0 3px ${gold}33`, background: '#07111f' }}>
-      <img src="/logo.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-    </div>
-  );
-}
-
 export default function LandingPage() {
   const { user, isLoading } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -95,7 +88,7 @@ export default function LandingPage() {
     router.replace(ROLE_DASHBOARDS[user.role] ?? '/login');
   }, [user, isLoading, mounted, router]);
 
-  if (!mounted || isLoading) {
+  if (!mounted) {
     return (
       <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ width: 40, height: 40, borderRadius: '50%', border: `3px solid ${C.gold}`, borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }} />
@@ -120,6 +113,11 @@ export default function LandingPage() {
         .feat-card   { transition: border-color .2s ease, transform .2s ease }
         .svc-card    { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease }
         .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .hero-globe-img {
+          width: 100%; max-width: 720px; height: auto;
+          display: block; margin: 0 auto;
+          border-radius: 16px;
+        }
 
         /* Nav links — hide on mobile */
         .nav-links { display: flex; }
@@ -264,12 +262,28 @@ export default function LandingPage() {
             </div>
 
             {/* Corridor pills */}
-            <div className="pills-wrap" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div className="pills-wrap" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 40 }}>
               {[['RWF','AED'],['RWF','GHS'],['RWF','KES'],['RWF','UGX']].map(([f, to]) => (
                 <div key={to} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 100, border: `1.5px solid ${C.pillBdr}`, background: C.pill, fontSize: 12, fontWeight: 600, color: C.pillText, whiteSpace: 'nowrap' }}>
                   {f} <ArrowRight size={10} style={{ opacity: .5 }} /> {to}
                 </div>
               ))}
+            </div>
+
+            {/* Globe graphic — no card, sits under corridor pills */}
+            <div style={{ maxWidth: 720, margin: '16px auto 48px', width: '100%', padding: '0 12px' }}>
+              <Image
+                className="hero-globe-img"
+                src="/global-globe.png"
+                alt={t.land_global_title}
+                width={1024}
+                height={681}
+                sizes="(max-width: 900px) 92vw, 720px"
+                priority
+              />
+              <p style={{ marginTop: 20, fontSize: 15, fontWeight: 700, color: C.gold, textAlign: 'center', lineHeight: 1.5 }}>
+                {t.land_global_title}
+              </p>
             </div>
           </div>
 

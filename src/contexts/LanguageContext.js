@@ -107,6 +107,10 @@ export const TRANSLATIONS = {
     land_stat_delivery: 'Avg. Delivery Time',
     land_stat_compliant: 'Fully Compliant',
 
+    // Landing page — global banner (hero → stats)
+    land_global_title: 'Your money, moving across the world',
+    land_global_desc: 'Trusted international remittances from Rwanda — competitive rates, real-time tracking, and a network that reaches the people who matter most.',
+
     // Landing page — services (image cards)
     land_services_tag: 'Our Services',
     land_services_title: 'Every way to send and receive money',
@@ -241,6 +245,10 @@ export const TRANSLATIONS = {
     land_stat_delivery: 'Délai moyen de livraison',
     land_stat_compliant: 'Entièrement conforme',
 
+    // Landing page — global banner (hero → stats)
+    land_global_title: 'Votre argent, partout dans le monde',
+    land_global_desc: 'Transferts internationaux de confiance depuis le Rwanda — taux compétitifs, suivi en temps réel et un réseau qui rejoint vos proches.',
+
     // Landing page — services (image cards)
     land_services_tag: 'Nos services',
     land_services_title: 'Toutes les façons d\'envoyer et de recevoir',
@@ -374,6 +382,10 @@ export const TRANSLATIONS = {
     land_stat_countries: 'Ibihugu bikorwamo',
     land_stat_delivery: 'Igihe cy\'ahoherereza',
     land_stat_compliant: 'Byujuje amategeko',
+
+    // Landing page — global banner (hero → stats)
+    land_global_title: 'Amafaranga yawe, akagenda kwisi yose',
+    land_global_desc: 'Kohereza amafaranga mpuzamahanga wizewe uhereye mu Rwanda — ibipimo byiza, gukurikirana mu gihe nyacyo, n\'urubuga rugera ku bo ukunda.',
 
     // Landing page — services (image cards)
     land_services_tag: 'Serivisi zacu',
