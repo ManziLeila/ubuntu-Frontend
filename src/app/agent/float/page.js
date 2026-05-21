@@ -43,7 +43,7 @@ export default function FloatPage() {
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6">
         <h2 className="font-semibold text-amber-900 mb-2">Need to top up your float?</h2>
         <p className="text-sm text-amber-700 mb-4">Contact our operations team to arrange a float top-up for your agent account.</p>
-        <a href="mailto:ops@globaltransact.com"
+        <a href="mailto:ops@Ubuntu International Exchange Ltd.com"
           className="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl transition">
           <Mail className="w-4 h-4" /> Contact Operations
         </a>

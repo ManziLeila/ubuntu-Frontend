@@ -61,12 +61,12 @@ export function AuthProvider({ children }) {
       if (storedUser) setUserState(storedUser);
 
       try {
-        const { data } = await api.get('/api/v1/auth/me');
+        const { data } = await api.get('/api/v1/auth/me', { timeout: 8000 });
         const freshUser = data?.user ?? data;
         setUser(freshUser);
         setUserState(freshUser);
       } catch (err) {
-        // Token is invalid or expired — clear everything
+        // Token invalid, expired, or API unreachable — clear stale session
         console.warn('[AuthContext] Session verification failed:', err?.message);
         _clearSession();
       } finally {
