@@ -15,11 +15,12 @@ import { api } from '../../../lib/api';
 const schema = z.object({
   name:     z.string().min(2, 'Name must be at least 2 characters'),
   email:    z.string().email('Invalid email address'),
-  msisdn:   z.string().min(9, 'Enter a valid phone number'),
+  msisdn:   z.string().regex(/^\+[1-9]\d{7,14}$/, 'Phone number must start with + and country code (e.g., +250781234567)'),
   country:  z.string().length(2, 'Select a country'),
-  password: z.string().min(8, 'At least 8 characters')
-            .regex(/[A-Z]/, 'Must contain uppercase letter')
-            .regex(/[0-9]/, 'Must contain a number'),
+  password: z.string().min(10, 'Password must be at least 10 characters')
+            .regex(/[A-Z]/, 'Must contain at least one uppercase letter')
+            .regex(/[0-9]/, 'Must contain at least one number')
+            .regex(/[^a-zA-Z0-9]/, 'Must contain at least one special character'),
   confirm:  z.string(),
 }).refine(d => d.password === d.confirm, { message: 'Passwords do not match', path: ['confirm'] });
 
@@ -95,7 +96,13 @@ export default function RegisterPage() {
         router.push('/login');
       }
     } catch (err) {
-      toast.error(err?.response?.data?.message ?? 'Registration failed.');
+      const serverErr = err?.response?.data;
+      if (serverErr?.error === 'Validation error' && Array.isArray(serverErr.details)) {
+        const firstErr = serverErr.details[0]?.message || 'Validation error';
+        toast.error(firstErr);
+      } else {
+        toast.error(serverErr?.error ?? 'Registration failed.');
+      }
     }
   };
 
@@ -410,7 +417,7 @@ export default function RegisterPage() {
 
               {/* Password */}
               <div className="rg-field" style={{ marginBottom: 12, position: 'relative' }}>
-                <input {...register('password')} type={showPw ? 'text' : 'password'} placeholder="Password (min 8 chars)" autoComplete="new-password" className={errors.password ? 'err' : ''} style={{ paddingRight: 44 }} />
+                <input {...register('password')} type={showPw ? 'text' : 'password'} placeholder="Password (min 10 chars, uppercase, number, special)" autoComplete="new-password" className={errors.password ? 'err' : ''} style={{ paddingRight: 44 }} />
                 <button type="button" onClick={() => setShowPw(v => !v)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: right.subtext, padding: 0 }}>
                   {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
