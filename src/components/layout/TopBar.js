@@ -7,6 +7,7 @@ import NotificationBell from '../notifications/NotificationBell';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLang } from '../../contexts/LanguageContext';
+import LanguageSelect from '../LanguageSelect';
 
 function getInitials(name) {
   if (!name) return '?';
@@ -16,7 +17,7 @@ function getInitials(name) {
 export default function TopBar({ user, onMenuToggle, title = '' }) {
   const { logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { lang, t, toggleLang } = useLang();
+  const { t } = useLang();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const isLight = theme === 'light';
@@ -70,13 +71,14 @@ export default function TopBar({ user, onMenuToggle, title = '' }) {
       {/* Right controls */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
 
-        {/* Language toggle */}
-        <button onClick={toggleLang}
-          style={{ padding: '4px 10px', borderRadius: 8, border: `1px solid ${C.dropBorder}`, background: C.iconBtn, cursor: 'pointer', fontSize: 12, fontWeight: 700, color: '#c9a870', transition: 'background .2s' }}
-          title={lang === 'en' ? 'Switch to French' : 'Passer en anglais'}
+        <div
+          style={{
+            ['--lang-color']: C.subtext,
+            ['--lang-color-active']: '#c9a870',
+          }}
         >
-          {lang === 'en' ? 'FR' : 'EN'}
-        </button>
+          <LanguageSelect compact />
+        </div>
 
         {/* Theme toggle */}
         <button onClick={toggleTheme}

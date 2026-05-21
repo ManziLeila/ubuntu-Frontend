@@ -72,10 +72,6 @@ export default function LoginPage() {
     inputErr:    isLight ? 'rgba(220,38,38,.5)' : 'rgba(239,68,68,.5)',
     divider:     isLight ? 'rgba(22,33,64,.1)' : 'rgba(255,255,255,.08)',
     link:        isLight ? '#B89040' : '#c9a870',
-    demoBox:     isLight ? 'rgba(184,144,64,.08)' : 'rgba(201,168,112,.05)',
-    demoBorder:  isLight ? 'rgba(184,144,64,.25)' : 'rgba(201,168,112,.15)',
-    demoLabel:   isLight ? '#B89040' : '#c9a870',
-    demoText:    isLight ? 'rgba(22,33,64,.5)' : 'rgba(245,240,232,.4)',
     toggleBg:    isLight ? 'rgba(22,33,64,.08)' : 'rgba(255,255,255,.08)',
     toggleIcon:  isLight ? '#162140' : '#f0e2c4',
   };
@@ -215,16 +211,6 @@ export default function LoginPage() {
                 {isSubmitting ? <><span style={{ width: 16, height: 16, border: '2px solid #07111f', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin .7s linear infinite', display: 'inline-block' }} />Signing in…</> : 'Sign in'}
               </button>
             </form>
-
-            {/* Demo hint */}
-            <div style={{ marginTop: 28, padding: '14px 16px', borderRadius: 10, border: `1px solid ${right.demoBorder}`, background: right.demoBox, transition: 'background .3s, border-color .3s' }}>
-              <p style={{ fontSize: 11, fontWeight: 700, color: right.demoLabel, marginBottom: 6 }}>Demo credentials</p>
-              <div style={{ fontSize: 11, color: right.demoText, lineHeight: 1.8, fontFamily: 'monospace', transition: 'color .3s' }}>
-                {[['client','Client@12345'],['agent','Agent@12345'],['admin','Admin@12345']].map(([u,p]) => (
-                  <div key={u}>{u}@demo.com / {p}</div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
