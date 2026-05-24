@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Globe2, ShieldCheck, Zap, Users, Sun, Moon, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe2, ShieldCheck, Zap, Users, Sun, Moon, Menu, X, CheckCircle2, MapPin, Phone, Mail } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useLang } from '../contexts/LanguageContext';
@@ -16,6 +16,29 @@ const ROLE_DASHBOARDS = {
   agent:  '/agent/dashboard',
   admin:  '/admin/dashboard',
 };
+
+const LANDING_NAV = [
+  { labelKey: 'land_about', href: '#about' },
+  { labelKey: 'land_corridors', href: '#corridors' },
+  { labelKey: 'land_rates', href: '#rates' },
+  { labelKey: 'land_contact', href: '#contact' },
+];
+
+const CORRIDOR_CARDS = [
+  { from: 'Rwanda', to: 'Kenya', country: 'Kenya', speed: 'Same day', method: 'Mobile wallet & bank' },
+  { from: 'Rwanda', to: 'Uganda', country: 'Uganda', speed: 'Minutes', method: 'Mobile money & cash' },
+  { from: 'Rwanda', to: 'UAE', country: 'United Arab Emirates', speed: 'Same day', method: 'Bank transfer' },
+  { from: 'Rwanda', to: 'Tanzania', country: 'Tanzania', speed: 'Same day', method: 'Mobile money & bank' },
+  { from: 'Rwanda', to: 'Rwanda', country: 'Within Rwanda', speed: 'Minutes', method: 'Local transfer' },
+];
+
+const RATE_ROWS = [
+  { pair: 'Rwanda -> Kenya', rate: 'Live rate', fee: 'Low spread', delivery: 'Wallet or bank' },
+  { pair: 'Rwanda -> Uganda', rate: 'Live rate', fee: 'Clear upfront', delivery: 'Cash or wallet' },
+  { pair: 'Rwanda -> UAE', rate: 'Live rate', fee: 'Competitive', delivery: 'Bank transfer' },
+  { pair: 'Rwanda -> Tanzania', rate: 'Live rate', fee: 'Transparent fee', delivery: 'Mobile money' },
+  { pair: 'Rwanda -> Rwanda', rate: '1:1 local', fee: 'Transparent fee', delivery: 'Local transfer' },
+];
 
 const LIGHT = {
   bg:        '#FFFFFF',
@@ -167,11 +190,11 @@ export default function LandingPage() {
 
           {/* Desktop nav links + languages (same style) */}
           <div className="nav-links" style={{ alignItems: 'center', gap: 32 }}>
-            {[t.land_about, t.land_corridors, t.land_rates, t.land_contact].map(l => (
-              <a key={l} href="#" style={{ fontSize: 14, color: C.linkColor, textDecoration: 'none', fontWeight: 500, transition: 'color .15s' }}
+            {LANDING_NAV.map(item => (
+              <a key={item.href} href={item.href} style={{ fontSize: 14, color: C.linkColor, textDecoration: 'none', fontWeight: 500, transition: 'color .15s' }}
                 onMouseOver={e => e.currentTarget.style.color = C.gold}
                 onMouseOut={e => e.currentTarget.style.color = C.linkColor}
-              >{l}</a>
+              >{t[item.labelKey]}</a>
             ))}
             <div style={{ width: 1, height: 18, background: C.navBdr, flexShrink: 0 }} />
             <div style={{ ['--lang-color']: C.linkColor, ['--lang-color-active']: C.gold }}>
@@ -212,9 +235,9 @@ export default function LandingPage() {
             <div style={{ padding: '12px 0', borderBottom: `1px solid ${C.navBdr}`, ['--lang-color']: C.linkColor, ['--lang-color-active']: C.gold }}>
               <LanguageSelect />
             </div>
-            {[t.land_about, t.land_corridors, t.land_rates, t.land_contact].map(l => (
-              <a key={l} href="#" onClick={() => setMenuOpen(false)}
-                style={{ fontSize: 15, color: C.linkColor, textDecoration: 'none', fontWeight: 500, padding: '10px 0', borderBottom: `1px solid ${C.navBdr}` }}>{l}</a>
+            {LANDING_NAV.map(item => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}
+                style={{ fontSize: 15, color: C.linkColor, textDecoration: 'none', fontWeight: 500, padding: '10px 0', borderBottom: `1px solid ${C.navBdr}` }}>{t[item.labelKey]}</a>
             ))}
             <Link href="/apply-agent" onClick={() => setMenuOpen(false)}
               style={{ fontSize: 15, fontWeight: 600, color: C.textSub, textDecoration: 'none', padding: '10px 0', borderBottom: `1px solid ${C.navBdr}` }}>{t.land_become_agent}</Link>
@@ -263,7 +286,7 @@ export default function LandingPage() {
 
             {/* Corridor pills */}
             <div className="pills-wrap" style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 40 }}>
-              {[['RWF','AED'],['RWF','GHS'],['RWF','KES'],['RWF','UGX']].map(([f, to]) => (
+              {[['Rwanda','Kenya'],['Rwanda','Uganda'],['Rwanda','UAE'],['Rwanda','Tanzania'],['Rwanda','Rwanda']].map(([f, to]) => (
                 <div key={to} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 100, border: `1.5px solid ${C.pillBdr}`, background: C.pill, fontSize: 12, fontWeight: 600, color: C.pillText, whiteSpace: 'nowrap' }}>
                   {f} <ArrowRight size={10} style={{ opacity: .5 }} /> {to}
                 </div>
@@ -426,6 +449,101 @@ export default function LandingPage() {
           <Link href="/register" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 50, padding: '0 28px', borderRadius: 100, background: `linear-gradient(135deg,${C.gold},${C.goldViv})`, color: '#fff', fontWeight: 700, fontSize: 15, textDecoration: 'none', boxShadow: `0 6px 24px ${C.gold}55` }}>
             {t.land_cta_btn} <ArrowRight size={17} />
           </Link>
+        </section>
+
+        <section id="about" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '90px 24px 70px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 28, alignItems: 'center' }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_about}</div>
+              <h2 style={{ fontSize: 'clamp(26px,4vw,44px)', fontWeight: 900, color: C.text, margin: '0 0 16px', lineHeight: 1.12 }}>Ubuntu International Exchange connects families across borders.</h2>
+              <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 22px' }}>We help Rwandans and the diaspora send money with confidence through secure transfers, clear pricing, live tracking, and compliant KYC/AML processes.</p>
+              <div style={{ display: 'grid', gap: 12 }}>
+                {['Licensed and compliance-first operations', 'Real-time transfer tracking from start to finish', 'Support for mobile money, bank transfer, and cash services'].map(item => (
+                  <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.textSub, fontSize: 14 }}>
+                    <CheckCircle2 size={17} style={{ color: C.gold, flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div style={{ borderRadius: 24, padding: 28, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
+                {[['50K+', 'Customers supported'], ['12', 'Countries connected'], ['99.2%', 'Success rate'], ['KYC/AML', 'Protected transfers']].map(([value, label]) => (
+                  <div key={label} style={{ padding: 18, borderRadius: 18, background: C.statsBg, border: `1px solid ${C.statsBdr}` }}>
+                    <div style={{ fontSize: 26, fontWeight: 900, color: C.text }}>{value}</div>
+                    <div style={{ fontSize: 12, color: C.gold, fontWeight: 700, marginTop: 6 }}>{label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="corridors" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px' }}>
+          <div style={{ textAlign: 'center', marginBottom: 42 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_corridors}</div>
+            <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px' }}>Popular corridors from Rwanda</h2>
+            <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.7, maxWidth: 620, margin: '0 auto' }}>Send to key regional and international destinations with reliable payout options for your recipient.</p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 18 }}>
+            {CORRIDOR_CARDS.map(card => (
+              <article key={card.to} className="feat-card" style={{ padding: 24, borderRadius: 22, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                  <div style={{ fontSize: 20, fontWeight: 900, color: C.text }}>{card.from}</div>
+                  <ArrowRight size={18} style={{ color: C.gold }} />
+                  <div style={{ fontSize: 20, fontWeight: 900, color: C.gold }}>{card.to}</div>
+                </div>
+                <div style={{ fontSize: 15, fontWeight: 800, color: C.text, marginBottom: 8 }}>{card.country}</div>
+                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>Delivery: {card.speed}</div>
+                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>Payout: {card.method}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="rates" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px' }}>
+          <div style={{ borderRadius: 28, overflow: 'hidden', background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+            <div style={{ padding: '34px 28px', background: C.statsBg, borderBottom: `1px solid ${C.statsBdr}` }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 12 }}>{t.land_rates}</div>
+              <h2 style={{ fontSize: 'clamp(25px,4vw,40px)', fontWeight: 900, color: C.text, margin: '0 0 10px' }}>Transparent rates before you send</h2>
+              <p style={{ fontSize: 15, color: C.textSub, lineHeight: 1.7, margin: 0 }}>Rates are refreshed regularly and displayed before confirmation, so you always know the amount your recipient receives.</p>
+            </div>
+            <div style={{ display: 'grid' }}>
+              {RATE_ROWS.map((row, index) => (
+                <div key={row.pair} style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr 1fr', gap: 12, padding: '18px 24px', borderBottom: index === RATE_ROWS.length - 1 ? 'none' : `1px solid ${C.statsBdr}`, alignItems: 'center' }}>
+                  <div style={{ fontWeight: 900, color: C.text }}>{row.pair}</div>
+                  <div style={{ color: C.textSub, fontSize: 14 }}>{row.rate}</div>
+                  <div style={{ color: C.textSub, fontSize: 14 }}>{row.fee}</div>
+                  <div style={{ color: C.gold, fontSize: 14, fontWeight: 800 }}>{row.delivery}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px 100px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_contact}</div>
+              <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px' }}>Need help with a transfer?</h2>
+              <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: 0 }}>Our team can help you with onboarding, agent applications, compliance questions, and transfer support.</p>
+            </div>
+            <div style={{ display: 'grid', gap: 14 }}>
+              {[
+                { icon: Phone, label: 'Phone', value: '+250 000 000 000' },
+                { icon: Mail, label: 'Email', value: 'support@ubuntu-exchange.com' },
+                { icon: MapPin, label: 'Office', value: 'Kigali, Rwanda' },
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 18, borderRadius: 18, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 14, background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.gold }}><Icon size={18} /></div>
+                  <div>
+                    <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700 }}>{label}</div>
+                    <div style={{ fontSize: 15, color: C.text, fontWeight: 800, marginTop: 3 }}>{value}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         <Footer />
