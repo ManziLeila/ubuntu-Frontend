@@ -39,6 +39,7 @@ export default function AdminKycReviewPage() {
   if (!app) return <div className="text-center py-16 text-gray-400">Application not found.</div>;
 
   const docs = app.documents ?? [];
+  const firstDocMeta = docs.map(d => d.ocrData ? (typeof d.ocrData === 'string' ? JSON.parse(d.ocrData) : d.ocrData) : null).find(Boolean)?.submitted || {};
 
   return (
     <div className="space-y-6">
@@ -70,12 +71,12 @@ export default function AdminKycReviewPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {isImg ? <Image className="w-4 h-4 text-gray-500" /> : <FileText className="w-4 h-4 text-gray-500" />}
-                    <span className="text-sm font-medium capitalize">{doc.documentType?.replace('_',' ')}</span>
+                    <span className="text-sm font-medium capitalize">{doc.type?.replaceAll('_',' ')}</span>
                   </div>
                   <Badge variant={doc.status === 'APPROVED' ? 'success' : doc.status === 'REJECTED' ? 'danger' : 'info'} size="sm">{doc.status}</Badge>
                 </div>
                 {isImg && (
-                  <img src={`/uploads/${doc.filePath}`} alt={doc.documentType} className="w-full rounded-lg border border-gray-100 max-h-48 object-contain bg-gray-50" />
+                  doc.fileUrl?.startsWith('/uploads/') ? <img src={doc.fileUrl} alt={doc.type} className="w-full rounded-lg border border-gray-100 max-h-48 object-contain bg-gray-50" /> : <p className="text-xs text-gray-400">File removed after review or unavailable.</p>
                 )}
                 {doc.faceMatchScore != null && (
                   <div>

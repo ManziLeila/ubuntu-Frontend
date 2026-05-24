@@ -13,10 +13,11 @@ import Spinner from '../../../components/ui/Spinner';
 
 // ── Corridors ────────────────────────────────────────────────────────────────
 const CORRIDORS = [
-  { id: 'RWF_GHS', from: 'RWF', to: 'GHS', fromLabel: 'Rwanda (RWF)', toLabel: 'Ghana (GHS)',   method: 'momo' },
-  { id: 'RWF_UGX', from: 'RWF', to: 'UGX', fromLabel: 'Rwanda (RWF)', toLabel: 'Uganda (UGX)',  method: 'momo' },
-  { id: 'RWF_KES', from: 'RWF', to: 'KES', fromLabel: 'Rwanda (RWF)', toLabel: 'Kenya (KES)',   method: 'momo' },
-  { id: 'RWF_USD', from: 'RWF', to: 'USD', fromLabel: 'Rwanda (RWF)', toLabel: 'USD (Bank)',    method: 'bank' },
+  { id: 'RWF_KES', from: 'RWF', to: 'KES', fromLabel: 'Rwanda (RWF)', toLabel: 'Kenya (KES)', method: 'momo' },
+  { id: 'RWF_UGX', from: 'RWF', to: 'UGX', fromLabel: 'Rwanda (RWF)', toLabel: 'Uganda (UGX)', method: 'momo' },
+  { id: 'RWF_AED', from: 'RWF', to: 'AED', fromLabel: 'Rwanda (RWF)', toLabel: 'UAE (AED)', method: 'bank' },
+  { id: 'RWF_TZS', from: 'RWF', to: 'TZS', fromLabel: 'Rwanda (RWF)', toLabel: 'Tanzania (TZS)', method: 'momo' },
+  { id: 'RWF_RWF', from: 'RWF', to: 'RWF', fromLabel: 'Rwanda (RWF)', toLabel: 'Rwanda (RWF)', method: 'momo' },
 ];
 
 // ── Step 1 schema ─────────────────────────────────────────────────────────────
@@ -100,10 +101,11 @@ export default function SendPage() {
       const txRes = await api.post('/api/v1/transfers', {
         corridor:        s1Data.corridor,
         sendAmount:      Number(s1Data.sendAmount),
-        fromCurrency:    corridorObj.from,
-        toCurrency:      corridorObj.to,
+        sendCurrency:    corridorObj.from,
+        recvCurrency:    corridorObj.to,
         recipientName:   s2Data.recipientName,
         recipientMsisdn: s2Data.recipientMsisdn,
+        recipientCountry: corridorObj.to === 'RWF' ? 'RW' : corridorObj.to === 'KES' ? 'KE' : corridorObj.to === 'UGX' ? 'UG' : corridorObj.to === 'TZS' ? 'TZ' : corridorObj.to === 'AED' ? 'AE' : 'RW',
         payoutMethod:    corridorObj.method,
         note:            s1Data.note,
       });
