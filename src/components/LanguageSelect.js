@@ -3,6 +3,42 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang, LANG_OPTIONS } from '../contexts/LanguageContext';
 
+function FlagIcon({ code, compact = false }) {
+  const width = compact ? 23 : 27;
+  const height = compact ? 15 : 18;
+
+  if (code === 'fr') {
+    return (
+      <svg width={width} height={height} viewBox="0 0 27 18" aria-hidden>
+        <rect width="9" height="18" fill="#2445a8" />
+        <rect x="9" width="9" height="18" fill="#fff" />
+        <rect x="18" width="9" height="18" fill="#ed2939" />
+      </svg>
+    );
+  }
+
+  if (code === 'rw') {
+    return (
+      <svg width={width} height={height} viewBox="0 0 27 18" aria-hidden>
+        <rect width="27" height="9" fill="#00a1de" />
+        <rect y="9" width="27" height="4.5" fill="#fad201" />
+        <rect y="13.5" width="27" height="4.5" fill="#20603d" />
+        <circle cx="21.5" cy="4.5" r="2" fill="#e5be01" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg width={width} height={height} viewBox="0 0 27 18" aria-hidden>
+      <rect width="27" height="18" fill="#012169" />
+      <path d="M0 0l27 18M27 0L0 18" stroke="#fff" strokeWidth="4" />
+      <path d="M0 0l27 18M27 0L0 18" stroke="#c8102e" strokeWidth="2" />
+      <path d="M13.5 0v18M0 9h27" stroke="#fff" strokeWidth="6" />
+      <path d="M13.5 0v18M0 9h27" stroke="#c8102e" strokeWidth="3.5" />
+    </svg>
+  );
+}
+
 /**
  * Compact language dropdown with flags.
  * @param {boolean} compact - smaller text for mobile/header surfaces
@@ -73,8 +109,8 @@ export default function LanguageSelect({ compact = false }) {
           whiteSpace: 'nowrap',
         }}
       >
-        <span style={{ fontSize: compact ? 17 : 20, lineHeight: 1 }} aria-hidden>
-          {current.flag}
+        <span style={flagWrapStyle}>
+          <FlagIcon code={current.code} compact={compact} />
         </span>
         <span>{current.label}</span>
         <span
@@ -108,7 +144,7 @@ export default function LanguageSelect({ compact = false }) {
             boxShadow: '0 14px 32px rgba(17,24,39,.14)',
           }}
         >
-          {LANG_OPTIONS.map(({ code, label, flag }) => (
+          {LANG_OPTIONS.map(({ code, label }) => (
             <button
               key={code}
               type="button"
@@ -134,15 +170,8 @@ export default function LanguageSelect({ compact = false }) {
                 whiteSpace: 'nowrap',
               }}
             >
-              <span
-                style={{
-                  fontSize: compact ? 18 : 21,
-                  lineHeight: 1,
-                  flexShrink: 0,
-                }}
-                aria-hidden
-              >
-                {flag}
+              <span style={flagWrapStyle}>
+                <FlagIcon code={code} compact={compact} />
               </span>
               <span>{label}</span>
             </button>
@@ -152,3 +181,12 @@ export default function LanguageSelect({ compact = false }) {
     </div>
   );
 }
+
+const flagWrapStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  flexShrink: 0,
+  overflow: 'hidden',
+  borderRadius: 1,
+  boxShadow: '0 0 0 1px rgba(17,24,39,.12)',
+};
