@@ -4,9 +4,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 export const SUPPORTED_LANGS = ['en', 'fr', 'rw'];
 
 export const LANG_OPTIONS = [
-  { code: 'rw', label: 'Kinyarwanda', shortLabel: 'KINYARWANDA', flag: '🇷🇼' },
   { code: 'en', label: 'English', shortLabel: 'ENGLISH', flag: '🇬🇧' },
-  { code: 'fr', label: 'Français', shortLabel: 'FRANÇAIS', flag: '🇫🇷' },
+  { code: 'fr', label: 'French', shortLabel: 'FRENCH', flag: '🇫🇷' },
+  { code: 'rw', label: 'Kinyarwanda', shortLabel: 'KINYARWANDA', flag: '🇷🇼' },
 ];
 
 export const TRANSLATIONS = {
