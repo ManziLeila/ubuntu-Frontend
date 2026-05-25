@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Globe2, ShieldCheck, Zap, Users, Sun, Moon, Menu, X, CheckCircle2, MapPin, Phone, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe2, ShieldCheck, Zap, Users, Sun, Moon, Menu, X, CheckCircle2, MapPin, Phone, Mail, Clock, Headphones } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useLang } from '../contexts/LanguageContext';
@@ -39,6 +39,14 @@ const RATE_ROWS = [
   { pair: 'Rwanda -> Tanzania', rate: 'Live rate', fee: 'Transparent fee', delivery: 'Mobile money' },
   { pair: 'Rwanda -> Rwanda', rate: '1:1 local', fee: 'Transparent fee', delivery: 'Local transfer' },
 ];
+
+const CONTACT_INFO = {
+  phoneDisplay: '250785914985',
+  phoneHref: '+250785914985',
+  email: 'ubuntuexchange7@gmail.com',
+  address: 'KN 117 st, Agatare, Agatare, Nyarugenge, Nyarugenge, Umujyi wa Kigali',
+  hours: 'Monday to Friday, 8:00 AM - 6:00 PM',
+};
 
 const LIGHT = {
   bg:        '#FFFFFF',
@@ -136,6 +144,9 @@ export default function LandingPage() {
         .feat-card   { transition: border-color .2s ease, transform .2s ease }
         .svc-card    { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease }
         .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        .contact-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr); gap: 0; }
+        .contact-intro { border-right-width: 1px; border-right-style: solid; }
+        .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .hero-globe-img {
           width: 100%; max-width: 720px; height: auto;
           display: block; margin: 0 auto;
@@ -160,6 +171,8 @@ export default function LandingPage() {
           .float-card { display: none !important; }
           .stats-grid { grid-template-columns: repeat(2,1fr) !important; gap: 0 !important; }
           .services-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+          .contact-grid { grid-template-columns: 1fr !important; }
+          .contact-intro { border-right-width: 0 !important; border-bottom-width: 1px; border-bottom-style: solid; }
         }
 
         @media (max-width: 480px) {
@@ -171,6 +184,10 @@ export default function LandingPage() {
           .feat-section { padding: 64px 20px !important; }
           .svc-section { padding: 64px 20px !important; }
           .nav-pad { padding: 0 16px !important; }
+          .contact-section { padding: 64px 16px 80px !important; }
+          .contact-panel { border-radius: 22px !important; }
+          .contact-pad { padding: 28px 20px !important; }
+          .contact-actions a { width: 100%; justify-content: center; }
         }
       `}</style>
 
@@ -265,7 +282,7 @@ export default function LandingPage() {
               </div>
               <h1 style={{ fontSize: 'clamp(32px,6vw,76px)', fontWeight: 900, lineHeight: 1.08, letterSpacing: '-.03em', color: C.text, margin: 0 }}>
                 {t.land_hero_title}<br />
-                <span style={{ background: `linear-gradient(135deg,${C.gold} 20%,${C.goldViv} 60%,${C.gold} 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                <span style={{ color: C.goldViv }}>
                   {t.land_hero_sub_title}
                 </span>
               </h1>
@@ -313,29 +330,29 @@ export default function LandingPage() {
           {/* Floating stat cards — hidden on mobile via CSS */}
           <div className="float-card card-float" style={{ position: 'absolute', left: '3%', top: '36%', background: C.cardBg, border: `1px solid ${C.cardBdr}`, borderRadius: 20, padding: '20px 24px', minWidth: 185, boxShadow: C.cardShadow, backdropFilter: isDark ? 'blur(16px)' : 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 600 }}>{t.land_transfer_vol}</span>
+              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>Clear pricing</span>
               <div style={{ width: 26, height: 26, borderRadius: '50%', background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ArrowUpRight size={13} style={{ color: C.gold }} />
+                <CheckCircle2 size={13} style={{ color: C.gold }} />
               </div>
             </div>
-            <div style={{ fontSize: 24, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>₣2.4B+</div>
-            <div style={{ fontSize: 11, color: C.gold, marginTop: 4, fontWeight: 600 }}>{t.land_processed}</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>Know before you send</div>
+            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>Rates, fees, and delivery options are shown upfront.</div>
             <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: C.cardBdr }}>
-              <div style={{ width: '72%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
+              <div style={{ width: '84%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
             </div>
           </div>
 
           <div className="float-card card-float2" style={{ position: 'absolute', right: '3%', top: '44%', background: C.cardBg, border: `1px solid ${C.cardBdr}`, borderRadius: 20, padding: '20px 24px', minWidth: 170, boxShadow: C.cardShadow, backdropFilter: isDark ? 'blur(16px)' : 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 600 }}>{t.land_success_rate}</span>
+              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>Transfer support</span>
               <div style={{ width: 26, height: 26, borderRadius: '50%', background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ArrowUpRight size={13} style={{ color: C.gold }} />
+                <Headphones size={13} style={{ color: C.gold }} />
               </div>
             </div>
-            <div style={{ fontSize: 24, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>99.2%</div>
-            <div style={{ fontSize: 11, color: C.gold, marginTop: 4, fontWeight: 600 }}>{t.land_tx_success}</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>Help when it matters</div>
+            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>Speak with the Kigali team for account and transfer help.</div>
             <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: C.cardBdr }}>
-              <div style={{ width: '99%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
+              <div style={{ width: '78%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
             </div>
           </div>
         </section>
@@ -344,14 +361,17 @@ export default function LandingPage() {
         <section style={{ borderTop: `1px solid ${C.statsBdr}`, borderBottom: `1px solid ${C.statsBdr}`, padding: '40px 20px', display: 'flex', justifyContent: 'center', background: C.statsBg }}>
           <div className="stats-grid" style={{ maxWidth: 900, width: '100%', display: 'grid', gap: 0 }}>
             {[
-              { val: '50K+',    label: t.land_stat_customers },
-              { val: '12',      label: t.land_stat_countries },
-              { val: '< 2min',  label: t.land_stat_delivery },
-              { val: 'KYC/AML', label: t.land_stat_compliant },
-            ].map(({ val, label }, i) => (
+              { icon: ShieldCheck, title: 'Verified transfers', label: 'KYC and AML checks protect every account.' },
+              { icon: Globe2, title: 'Regional reach', label: 'Send from Rwanda to key African corridors.' },
+              { icon: Clock, title: 'Real-time tracking', label: 'Follow each transfer from request to payout.' },
+              { icon: Headphones, title: 'Local assistance', label: 'Get support from the Kigali office team.' },
+            ].map(({ icon: Icon, title, label }, i) => (
               <div key={label} style={{ textAlign: 'center', padding: '12px 16px', borderRight: i % 2 === 0 ? `1px solid ${C.statsBdr}` : 'none', borderBottom: i < 2 ? `1px solid ${C.statsBdr}` : 'none' }}>
-                <div style={{ fontSize: 'clamp(22px,4vw,30px)', fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>{val}</div>
-                <div style={{ fontSize: 12, color: C.gold, marginTop: 6, fontWeight: 700 }}>{label}</div>
+                <div style={{ width: 42, height: 42, borderRadius: 14, background: C.goldPale, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: C.gold, marginBottom: 12 }}>
+                  <Icon size={18} />
+                </div>
+                <div style={{ fontSize: 'clamp(15px,2vw,18px)', fontWeight: 900, color: C.text }}>{title}</div>
+                <div style={{ fontSize: 12, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>{label}</div>
               </div>
             ))}
           </div>
@@ -468,7 +488,7 @@ export default function LandingPage() {
             </div>
             <div style={{ borderRadius: 24, padding: 28, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
-                {[['50K+', 'Customers supported'], ['12', 'Countries connected'], ['99.2%', 'Success rate'], ['KYC/AML', 'Protected transfers']].map(([value, label]) => (
+                {[['Clear fees', 'See costs before confirming'], ['Live status', 'Track each transfer'], ['Secure checks', 'KYC and AML review'], ['Local office', 'Support in Kigali']].map(([value, label]) => (
                   <div key={label} style={{ padding: 18, borderRadius: 18, background: C.statsBg, border: `1px solid ${C.statsBdr}` }}>
                     <div style={{ fontSize: 26, fontWeight: 900, color: C.text }}>{value}</div>
                     <div style={{ fontSize: 12, color: C.gold, fontWeight: 700, marginTop: 6 }}>{label}</div>
@@ -521,27 +541,53 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="contact" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px 100px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
-            <div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_contact}</div>
-              <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px' }}>Need help with a transfer?</h2>
-              <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: 0 }}>Our team can help you with onboarding, agent applications, compliance questions, and transfer support.</p>
-            </div>
-            <div style={{ display: 'grid', gap: 14 }}>
-              {[
-                { icon: Phone, label: 'Phone', value: '+250 000 000 000' },
-                { icon: Mail, label: 'Email', value: 'support@ubuntu-exchange.com' },
-                { icon: MapPin, label: 'Office', value: 'Kigali, Rwanda' },
-              ].map(({ icon: Icon, label, value }) => (
-                <div key={label} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: 18, borderRadius: 18, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
-                  <div style={{ width: 42, height: 42, borderRadius: 14, background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.gold }}><Icon size={18} /></div>
-                  <div>
-                    <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700 }}>{label}</div>
-                    <div style={{ fontSize: 15, color: C.text, fontWeight: 800, marginTop: 3 }}>{value}</div>
-                  </div>
+        <section id="contact" className="contact-section" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px 100px' }}>
+          <div className="contact-panel" style={{ borderRadius: 30, overflow: 'hidden', background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+            <div className="contact-grid">
+              <div className="contact-intro contact-pad" style={{ padding: '44px 36px', background: isDark ? 'rgba(201,168,112,.06)' : '#f8fafc', borderColor: C.statsBdr }}>
+                <div style={{ fontSize: 12, fontWeight: 800, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_contact}</div>
+                <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px', lineHeight: 1.12 }}>Contact Ubuntu International Exchange Ltd</h2>
+                <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 26px' }}>For transfer assistance, agent onboarding, rates, compliance, or account verification, contact our Kigali office. Our team will review your request and guide you through the correct next step.</p>
+                <div style={{ display: 'grid', gap: 12 }}>
+                  {['Money transfer and payout support', 'Agent application and onboarding assistance', 'KYC, AML, and account verification guidance'].map(item => (
+                    <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.textSub, fontSize: 14, fontWeight: 700, lineHeight: 1.45 }}>
+                      <CheckCircle2 size={17} style={{ color: C.gold, flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+                <div style={{ marginTop: 30, padding: 20, borderRadius: 18, background: C.goldPale, border: `1px solid ${C.goldBdr}` }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.gold, fontWeight: 900, marginBottom: 6 }}>
+                    <Clock size={18} />
+                    <span>Office hours</span>
+                  </div>
+                  <p style={{ color: C.textSub, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{CONTACT_INFO.hours}. For faster service, include your full name, country, and the reason for your inquiry.</p>
+                </div>
+              </div>
+              <div className="contact-pad" style={{ display: 'grid', gap: 14, padding: '44px 36px', alignContent: 'center' }}>
+                {[
+                  { icon: Phone, label: 'Telephone', value: CONTACT_INFO.phoneDisplay, href: `tel:${CONTACT_INFO.phoneHref}`, note: 'Speak directly with the office team.' },
+                  { icon: Mail, label: 'Email', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}`, note: 'Best for documents and detailed inquiries.' },
+                  { icon: MapPin, label: 'Registered office', value: CONTACT_INFO.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`, note: 'Open in Google Maps for directions.' },
+                ].map(({ icon: Icon, label, value, href, note }) => (
+                  <div key={label} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: 20, borderRadius: 18, background: isDark ? 'rgba(255,255,255,.025)' : '#fff', border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 14, background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.gold, flexShrink: 0 }}><Icon size={19} /></div>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 12, color: C.textSub, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em' }}>{label}</div>
+                      <a href={href} target={label === 'Registered office' ? '_blank' : undefined} rel={label === 'Registered office' ? 'noreferrer' : undefined} style={{ display: 'inline-block', fontSize: 16, color: C.text, fontWeight: 900, marginTop: 5, textDecoration: 'none', lineHeight: 1.45, wordBreak: 'break-word' }}>{value}</a>
+                      <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 6 }}>{note}</div>
+                    </div>
+                  </div>
+                ))}
+                <div className="contact-actions" style={{ marginTop: 10 }}>
+                  <a href={`tel:${CONTACT_INFO.phoneHref}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, background: `linear-gradient(135deg,${C.gold},${C.goldViv})`, color: '#fff', textDecoration: 'none', fontWeight: 900 }}>
+                    <Phone size={16} /> Call office
+                  </a>
+                  <a href={`mailto:${CONTACT_INFO.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, border: `1.5px solid ${C.goldBdr}`, color: C.text, textDecoration: 'none', fontWeight: 900 }}>
+                    <Mail size={16} /> Email us
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -551,3 +597,4 @@ export default function LandingPage() {
     </>
   );
 }
+

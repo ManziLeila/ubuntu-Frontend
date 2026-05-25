@@ -16,7 +16,7 @@ const COLS = [
     title: 'Support',
     links: [
       { label: 'Help Center',   href: '#' },
-      { label: 'Contact Us',    href: '#' },
+      { label: 'Contact Us',    href: '/contact' },
       { label: 'FAQ',           href: '#' },
       { label: 'Agent Locator', href: '#' },
     ],
