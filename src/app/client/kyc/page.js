@@ -34,12 +34,13 @@ const STATUS_CONFIG = {
 function UploadBox({ label, icon: Icon, file, onChange }) {
   return (
     <label style={{ display: 'block' }}>
-      <span style={labelStyle}>{label}</span>
-      <div style={{ height: 82, border: '1.5px dashed rgba(201,168,112,.35)', borderRadius: 10, background: 'rgba(255,255,255,.03)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c9a870', cursor: 'pointer', textAlign: 'center', padding: 10 }}>
+      <span style={lightLabel}>{label}</span>
+      <div style={uploadBoxStyle}>
         <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e => onChange(e.target.files?.[0] || null)} style={{ display: 'none' }} />
         <div>
-          <Icon size={22} style={{ margin: '0 auto 6px' }} />
-          <div style={{ fontSize: 12, color: file ? '#f0e2c4' : 'rgba(245,240,232,.45)' }}>{file ? file.name : 'Upload file'}</div>
+          <Icon size={24} style={{ margin: '0 auto 7px' }} />
+          <div style={{ fontSize: 13, fontWeight: 700, color: file ? '#111827' : '#7c4a16' }}>{file ? file.name : 'Upload file'}</div>
+          <div style={{ fontSize: 11, color: '#6b7280', marginTop: 3 }}>JPG, PNG, WebP, or PDF</div>
         </div>
       </div>
     </label>
@@ -131,10 +132,10 @@ export default function KycPage() {
   const docs = DOCUMENT_TYPES[form.country] || DOCUMENT_TYPES.RW;
   return (
     <div style={{ maxWidth: 820, margin: '0 auto' }}>
-      <div style={{ background: '#f8f8f8', borderRadius: 12, padding: '42px 56px', boxShadow: '0 20px 60px rgba(0,0,0,.18)', color: '#111827' }}>
+      <div style={{ background: '#ffffff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '42px 56px', boxShadow: '0 20px 60px rgba(17,24,39,.12)', color: '#111827' }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <h1 style={{ fontSize: 24, fontWeight: 900, color: '#f4a259', margin: 0 }}>KYC Verification</h1>
-          <p style={{ fontSize: 13, color: '#4b5563', marginTop: 8 }}>Submit the following to initiate KYC process</p>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#b45309', margin: 0 }}>KYC Verification</h1>
+          <p style={{ fontSize: 14, color: '#374151', marginTop: 8 }}>Submit the following to initiate KYC process</p>
         </div>
 
         {(kycStatus === 'REJECTED' || kycStatus === 'REQUIRES_DOCS') && (
@@ -163,8 +164,8 @@ export default function KycPage() {
           <div style={{ marginBottom: 14 }}><label style={lightLabel}>ID / Passport Number</label><input value={form.idNumber} onChange={e => setField('idNumber', e.target.value)} style={lightInput} /></div>
           <div style={{ marginBottom: 36 }}><label style={lightLabel}>Date Of Birth</label><input type="date" value={form.dateOfBirth} onChange={e => setField('dateOfBirth', e.target.value)} style={lightInput} /></div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 18 }}>
-            <button type="button" onClick={() => history.back()} style={{ padding: '11px 24px', borderRadius: 4, border: '1px solid #e5e7eb', background: '#fff', fontWeight: 600 }}>Cancel</button>
-            <button type="submit" disabled={submitting} style={{ padding: '11px 28px', borderRadius: 4, border: 'none', background: '#f4a259', color: '#fff', fontWeight: 800 }}>{submitting ? 'Submitting...' : 'Submit'}</button>
+            <button type="button" onClick={() => history.back()} style={secondaryButtonStyle}>Cancel</button>
+            <button type="submit" disabled={submitting} style={{ ...primaryButtonStyle, opacity: submitting ? 0.7 : 1 }}>{submitting ? 'Submitting...' : 'Submit'}</button>
           </div>
         </form>
       </div>
@@ -172,6 +173,45 @@ export default function KycPage() {
   );
 }
 
-const labelStyle = { display: 'block', fontSize: 13, fontWeight: 600, color: 'rgba(245,240,232,.7)', marginBottom: 7 };
-const lightLabel = { display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 7 };
-const lightInput = { width: '100%', padding: '12px 16px', borderRadius: 8, border: '1px solid #d1d5db', background: '#fff', color: '#111827', fontSize: 14, outline: 'none', boxShadow: '0 12px 28px rgba(0,0,0,.08)' };
+const lightLabel = { display: 'block', fontSize: 13, fontWeight: 800, color: '#1f2937', marginBottom: 7 };
+const lightInput = {
+  width: '100%',
+  padding: '13px 16px',
+  borderRadius: 8,
+  border: '1px solid #9ca3af',
+  background: '#ffffff',
+  color: '#111827',
+  fontSize: 15,
+  fontWeight: 600,
+  outline: 'none',
+  boxShadow: '0 8px 18px rgba(17,24,39,.06)',
+};
+const uploadBoxStyle = {
+  minHeight: 104,
+  border: '1.5px dashed #d97706',
+  borderRadius: 10,
+  background: '#fffbeb',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: '#b45309',
+  cursor: 'pointer',
+  textAlign: 'center',
+  padding: 12,
+};
+const secondaryButtonStyle = {
+  padding: '11px 24px',
+  borderRadius: 6,
+  border: '1px solid #9ca3af',
+  background: '#ffffff',
+  color: '#111827',
+  fontWeight: 800,
+};
+const primaryButtonStyle = {
+  padding: '11px 28px',
+  borderRadius: 6,
+  border: 'none',
+  background: '#c2410c',
+  color: '#ffffff',
+  fontWeight: 900,
+};
