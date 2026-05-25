@@ -4,6 +4,7 @@ import { FileText, ShieldCheck, CheckCircle, Clock, XCircle, AlertTriangle } fro
 import toast from 'react-hot-toast';
 import { api } from '../../../lib/api';
 import { useSocket } from '../../../contexts/SocketContext';
+import { useTheme } from '../../../contexts/ThemeContext';
 import Spinner from '../../../components/ui/Spinner';
 import Badge from '../../../components/ui/Badge';
 
@@ -31,16 +32,16 @@ const STATUS_CONFIG = {
   REQUIRES_DOCS: { icon: AlertTriangle, color: '#d97706', bg: 'rgba(217,119,6,.08)', badge: 'warning', label: 'More Info Needed' },
 };
 
-function UploadBox({ label, icon: Icon, file, onChange }) {
+function UploadBox({ label, icon: Icon, file, onChange, styles }) {
   return (
     <label style={{ display: 'block' }}>
-      <span style={formLabelStyle}>{label}</span>
-      <div style={uploadBoxStyle}>
+      <span style={styles.label}>{label}</span>
+      <div style={styles.uploadBox}>
         <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e => onChange(e.target.files?.[0] || null)} style={{ display: 'none' }} />
         <div>
           <Icon size={24} style={{ margin: '0 auto 7px' }} />
-          <div style={{ fontSize: 13, fontWeight: 800, color: file ? '#fef3c7' : '#fbbf24' }}>{file ? file.name : 'Upload file'}</div>
-          <div style={{ fontSize: 11, color: '#cbd5e1', marginTop: 3 }}>JPG, PNG, WebP, or PDF</div>
+          <div style={{ fontSize: 13, fontWeight: 800, color: file ? styles.uploadFileColor : styles.uploadPromptColor }}>{file ? file.name : 'Upload file'}</div>
+          <div style={{ fontSize: 11, color: styles.uploadHintColor, marginTop: 3 }}>JPG, PNG, WebP, or PDF</div>
         </div>
       </div>
     </label>
@@ -49,6 +50,8 @@ function UploadBox({ label, icon: Icon, file, onChange }) {
 
 export default function KycPage() {
   const { socket } = useSocket();
+  const { theme } = useTheme();
+  const styles = getKycStyles(theme === 'dark');
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -129,10 +132,10 @@ export default function KycPage() {
   const docs = DOCUMENT_TYPES[form.country] || DOCUMENT_TYPES.RW;
   return (
     <div style={{ maxWidth: 820, margin: '0 auto' }}>
-      <div style={kycCardStyle}>
+      <div style={styles.card}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: '#fbbf24', margin: 0 }}>KYC Verification</h1>
-          <p style={{ fontSize: 14, color: '#d1d5db', marginTop: 8 }}>Submit the following to initiate KYC process</p>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: styles.headingColor, margin: 0 }}>KYC Verification</h1>
+          <p style={{ fontSize: 14, color: styles.subtleText, marginTop: 8 }}>Submit the following to initiate KYC process</p>
         </div>
 
         {(kycStatus === 'REJECTED' || kycStatus === 'REQUIRES_DOCS') && (
@@ -143,14 +146,14 @@ export default function KycPage() {
 
         <form onSubmit={submit}>
           <div style={{ marginBottom: 14 }}>
-            <label style={formLabelStyle}>Country</label>
-            <select value={form.country} onChange={e => setField('country', e.target.value)} style={formInputStyle}>{COUNTRIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select>
+            <label style={styles.label}>Country</label>
+            <select value={form.country} onChange={e => setField('country', e.target.value)} style={styles.input}>{COUNTRIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select>
           </div>
           <div style={{ marginBottom: 14 }}>
-            <label style={formLabelStyle}>Documents</label>
-            <select value={form.documentType} onChange={e => setField('documentType', e.target.value)} style={formInputStyle}>{docs.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}</select>
+            <label style={styles.label}>Documents</label>
+            <select value={form.documentType} onChange={e => setField('documentType', e.target.value)} style={styles.input}>{docs.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}</select>
           </div>
-          <div style={privacyNoticeStyle}>
+          <div style={styles.privacyNotice}>
             <ShieldCheck size={18} style={{ flexShrink: 0, marginTop: 1 }} />
             <span>
               Upload only one document: a driving licence, national ID, or passport.
@@ -158,17 +161,17 @@ export default function KycPage() {
             </span>
           </div>
           <div style={{ marginBottom: 14 }}>
-            <UploadBox label="Upload Document Photo" icon={FileText} file={documentPhoto} onChange={setDocumentPhoto} />
+            <UploadBox label="Upload Document Photo" icon={FileText} file={documentPhoto} onChange={setDocumentPhoto} styles={styles} />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 14 }}>
-            <div><label style={formLabelStyle}>First Name (As on Document)</label><input value={form.firstName} onChange={e => setField('firstName', e.target.value)} style={formInputStyle} /></div>
-            <div><label style={formLabelStyle}>Last Name</label><input value={form.lastName} onChange={e => setField('lastName', e.target.value)} style={formInputStyle} /></div>
+            <div><label style={styles.label}>First Name (As on Document)</label><input value={form.firstName} onChange={e => setField('firstName', e.target.value)} style={styles.input} /></div>
+            <div><label style={styles.label}>Last Name</label><input value={form.lastName} onChange={e => setField('lastName', e.target.value)} style={styles.input} /></div>
           </div>
-          <div style={{ marginBottom: 14 }}><label style={formLabelStyle}>ID / Passport Number</label><input value={form.idNumber} onChange={e => setField('idNumber', e.target.value)} style={formInputStyle} /></div>
-          <div style={{ marginBottom: 36 }}><label style={formLabelStyle}>Date Of Birth</label><input type="date" value={form.dateOfBirth} onChange={e => setField('dateOfBirth', e.target.value)} style={formInputStyle} /></div>
+          <div style={{ marginBottom: 14 }}><label style={styles.label}>ID / Passport Number</label><input value={form.idNumber} onChange={e => setField('idNumber', e.target.value)} style={styles.input} /></div>
+          <div style={{ marginBottom: 36 }}><label style={styles.label}>Date Of Birth</label><input type="date" value={form.dateOfBirth} onChange={e => setField('dateOfBirth', e.target.value)} style={styles.input} /></div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 18 }}>
-            <button type="button" onClick={() => history.back()} style={secondaryButtonStyle}>Cancel</button>
-            <button type="submit" disabled={submitting} style={{ ...primaryButtonStyle, opacity: submitting ? 0.7 : 1 }}>{submitting ? 'Submitting...' : 'Submit'}</button>
+            <button type="button" onClick={() => history.back()} style={styles.secondaryButton}>Cancel</button>
+            <button type="submit" disabled={submitting} style={{ ...styles.primaryButton, opacity: submitting ? 0.7 : 1 }}>{submitting ? 'Submitting...' : 'Submit'}</button>
           </div>
         </form>
       </div>
@@ -176,73 +179,82 @@ export default function KycPage() {
   );
 }
 
-const kycCardStyle = {
-  background: 'linear-gradient(180deg, #162033 0%, #101827 100%)',
-  border: '1px solid rgba(251,191,36,.28)',
-  borderRadius: 12,
-  padding: '42px 56px',
-  boxShadow: '0 24px 70px rgba(0,0,0,.38)',
-  color: '#f8fafc',
-};
-const formLabelStyle = {
-  display: 'block',
-  fontSize: 13,
-  fontWeight: 900,
-  color: '#f8fafc',
-  marginBottom: 7,
-};
-const formInputStyle = {
-  width: '100%',
-  padding: '13px 16px',
-  borderRadius: 8,
-  border: '1px solid rgba(251,191,36,.34)',
-  background: '#0b1220',
-  color: '#f8fafc',
-  fontSize: 15,
-  fontWeight: 700,
-  outline: 'none',
-  boxShadow: '0 10px 24px rgba(0,0,0,.22)',
-  colorScheme: 'dark',
-};
-const uploadBoxStyle = {
-  minHeight: 104,
-  border: '1.5px dashed #f59e0b',
-  borderRadius: 10,
-  background: 'rgba(245,158,11,.10)',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#fbbf24',
-  cursor: 'pointer',
-  textAlign: 'center',
-  padding: 12,
-};
-const privacyNoticeStyle = {
-  display: 'flex',
-  gap: 10,
-  padding: '12px 14px',
-  marginBottom: 14,
-  borderRadius: 8,
-  border: '1px solid rgba(96,165,250,.38)',
-  background: 'rgba(30,64,175,.22)',
-  color: '#dbeafe',
-  fontSize: 13,
-  fontWeight: 700,
-  lineHeight: 1.45,
-};
-const secondaryButtonStyle = {
-  padding: '11px 24px',
-  borderRadius: 6,
-  border: '1px solid rgba(203,213,225,.45)',
-  background: '#111827',
-  color: '#f8fafc',
-  fontWeight: 800,
-};
-const primaryButtonStyle = {
-  padding: '11px 28px',
-  borderRadius: 6,
-  border: 'none',
-  background: '#f59e0b',
-  color: '#111827',
-  fontWeight: 900,
-};
+function getKycStyles(isDark) {
+  return {
+    card: {
+      background: isDark ? 'linear-gradient(180deg, #162033 0%, #101827 100%)' : '#ffffff',
+      border: isDark ? '1px solid rgba(251,191,36,.28)' : '1px solid #e5e7eb',
+      borderRadius: 12,
+      padding: '42px 56px',
+      boxShadow: isDark ? '0 24px 70px rgba(0,0,0,.38)' : '0 20px 60px rgba(17,24,39,.12)',
+      color: isDark ? '#f8fafc' : '#111827',
+    },
+    headingColor: isDark ? '#fbbf24' : '#b45309',
+    subtleText: isDark ? '#d1d5db' : '#374151',
+    label: {
+      display: 'block',
+      fontSize: 13,
+      fontWeight: 900,
+      color: isDark ? '#f8fafc' : '#1f2937',
+      marginBottom: 7,
+    },
+    input: {
+      width: '100%',
+      padding: '13px 16px',
+      borderRadius: 8,
+      border: isDark ? '1px solid rgba(251,191,36,.34)' : '1px solid #9ca3af',
+      background: isDark ? '#0b1220' : '#ffffff',
+      color: isDark ? '#f8fafc' : '#111827',
+      fontSize: 15,
+      fontWeight: 700,
+      outline: 'none',
+      boxShadow: isDark ? '0 10px 24px rgba(0,0,0,.22)' : '0 8px 18px rgba(17,24,39,.06)',
+      colorScheme: isDark ? 'dark' : 'light',
+    },
+    uploadBox: {
+      minHeight: 104,
+      border: isDark ? '1.5px dashed #f59e0b' : '1.5px dashed #d97706',
+      borderRadius: 10,
+      background: isDark ? 'rgba(245,158,11,.10)' : '#fffbeb',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: isDark ? '#fbbf24' : '#b45309',
+      cursor: 'pointer',
+      textAlign: 'center',
+      padding: 12,
+    },
+    uploadFileColor: isDark ? '#fef3c7' : '#111827',
+    uploadPromptColor: isDark ? '#fbbf24' : '#7c4a16',
+    uploadHintColor: isDark ? '#cbd5e1' : '#6b7280',
+    privacyNotice: {
+      display: 'flex',
+      gap: 10,
+      padding: '12px 14px',
+      marginBottom: 14,
+      borderRadius: 8,
+      border: isDark ? '1px solid rgba(96,165,250,.38)' : '1px solid #bfdbfe',
+      background: isDark ? 'rgba(30,64,175,.22)' : '#eff6ff',
+      color: isDark ? '#dbeafe' : '#1e3a8a',
+      fontSize: 13,
+      fontWeight: 700,
+      lineHeight: 1.45,
+    },
+    secondaryButton: {
+      padding: '11px 24px',
+      borderRadius: 6,
+      border: isDark ? '1px solid rgba(203,213,225,.45)' : '1px solid #9ca3af',
+      background: isDark ? '#111827' : '#ffffff',
+      color: isDark ? '#f8fafc' : '#111827',
+      fontWeight: 800,
+    },
+    primaryButton: {
+      padding: '11px 28px',
+      borderRadius: 6,
+      border: 'none',
+      background: isDark ? '#f59e0b' : '#c2410c',
+      color: isDark ? '#111827' : '#ffffff',
+      fontWeight: 900,
+    },
+  };
+}
