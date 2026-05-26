@@ -27,6 +27,42 @@ function parseOcr(value) {
   }
 }
 
+function AuthenticatedImage({ src, alt }) {
+  const [objectUrl, setObjectUrl] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!src?.startsWith('/uploads/')) return undefined;
+    let live = true;
+    let nextUrl = null;
+
+    api.get(src, { responseType: 'blob' })
+      .then((res) => {
+        if (!live) return;
+        nextUrl = URL.createObjectURL(res.data);
+        setObjectUrl(nextUrl);
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      });
+
+    return () => {
+      live = false;
+      if (nextUrl) URL.revokeObjectURL(nextUrl);
+    };
+  }, [src]);
+
+  if (failed) {
+    return <p className="text-xs text-red-500">Could not load document preview.</p>;
+  }
+
+  if (!objectUrl) {
+    return <div className="h-28 rounded-lg border border-gray-100 bg-gray-50 flex items-center justify-center text-xs text-gray-400">Loading document...</div>;
+  }
+
+  return <img src={objectUrl} alt={alt} className="w-full rounded-lg border border-gray-100 max-h-64 object-contain bg-gray-50" />;
+}
+
 export default function AdminKycReviewPage() {
   const { id } = useParams();
   const router = useRouter();
@@ -78,6 +114,19 @@ export default function AdminKycReviewPage() {
   if (!app) return <div className="text-center py-16 text-gray-400">Application not found.</div>;
 
   const docs = app.documents ?? [];
+  const displayDocStatus = (doc) => {
+    if (app.status === 'APPROVED') return 'APPROVED';
+    if (app.status === 'REJECTED') return 'REJECTED';
+    if (app.status === 'REQUIRES_DOCS') return 'REQUIRES_DOCS';
+    return 'PENDING REVIEW';
+  };
+  const displayDocBadge = (doc) => {
+    const status = displayDocStatus(doc);
+    if (status === 'APPROVED') return 'success';
+    if (status === 'REJECTED') return 'danger';
+    if (status === 'REQUIRES_DOCS') return 'warning';
+    return 'info';
+  };
 
   return (
     <div className="space-y-6">
@@ -130,13 +179,13 @@ export default function AdminKycReviewPage() {
                     {isImg ? <Image className="w-4 h-4 text-gray-500" /> : <FileText className="w-4 h-4 text-gray-500" />}
                     <span className="text-sm font-medium capitalize">{doc.type?.replaceAll('_', ' ')}</span>
                   </div>
-                  <Badge variant={doc.status === 'APPROVED' ? 'success' : doc.status === 'REJECTED' ? 'danger' : 'info'} size="sm">
-                    {doc.status}
+                  <Badge variant={displayDocBadge(doc)} size="sm">
+                    {displayDocStatus(doc)}
                   </Badge>
                 </div>
                 {isImg && (
                   doc.fileUrl?.startsWith('/uploads/')
-                    ? <img src={doc.fileUrl} alt={doc.type} className="w-full rounded-lg border border-gray-100 max-h-48 object-contain bg-gray-50" />
+                    ? <AuthenticatedImage src={doc.fileUrl} alt={doc.type} />
                     : <p className="text-xs text-gray-400">File removed after review or unavailable.</p>
                 )}
                 {doc.faceMatchScore != null && (
@@ -157,7 +206,7 @@ export default function AdminKycReviewPage() {
                     {Object.entries(ocr).map(([key, value]) => (
                       <div key={key} className="flex justify-between gap-3">
                         <span className="text-gray-500 capitalize">{key.replace('_', ' ')}</span>
-                        <span className="font-medium text-right">{typeof value === 'object' ? JSON.stringify(value) : String(value)}</span>
+                        <span className="font-medium text-right whitespace-pre-wrap">{typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}</span>
                       </div>
                     ))}
                   </div>
