@@ -18,6 +18,25 @@ import { api } from '@/lib/api';
 // ---------------------------------------------------------------------------
 export const NotificationContext = createContext(null);
 
+function normalizeNotification(notification) {
+  if (!notification || typeof notification !== 'object') return notification;
+
+  return {
+    ...notification,
+    read: notification.read ?? notification.isRead ?? false,
+  };
+}
+
+function normalizeNotificationList(payload) {
+  const list =
+    payload?.notifications ??
+    payload?.data?.notifications ??
+    payload?.data ??
+    payload;
+
+  return Array.isArray(list) ? list.map(normalizeNotification) : [];
+}
+
 // ---------------------------------------------------------------------------
 // Provider
 // ---------------------------------------------------------------------------
@@ -41,8 +60,8 @@ export function NotificationProvider({ children }) {
         api.get('/api/v1/notifications/unread'),
       ]);
 
-      // Support both { data: [...] } and plain array responses
-      const list = listRes.data?.data ?? listRes.data ?? [];
+      // Support paginated backend responses, wrapped arrays, and plain arrays.
+      const list = normalizeNotificationList(listRes.data);
       const count =
         unreadRes.data?.count ??
         unreadRes.data?.unreadCount ??
@@ -81,7 +100,10 @@ export function NotificationProvider({ children }) {
     if (!socket) return;
 
     function onNewNotification(notification) {
-      setNotifications((prev) => [notification, ...prev]);
+      setNotifications((prev) => [
+        normalizeNotification(notification),
+        ...(Array.isArray(prev) ? prev : []),
+      ]);
       setUnreadCount((prev) => prev + 1);
     }
 
@@ -100,7 +122,9 @@ export function NotificationProvider({ children }) {
       await api.post(`/api/v1/notifications/${id}/read`);
 
       setNotifications((prev) =>
-        prev.map((n) => (n.id === id || n._id === id ? { ...n, read: true } : n)),
+        (Array.isArray(prev) ? prev : []).map((n) =>
+          n.id === id || n._id === id ? { ...n, read: true, isRead: true } : n,
+        ),
       );
 
       setUnreadCount((prev) => Math.max(0, prev - 1));
@@ -117,7 +141,13 @@ export function NotificationProvider({ children }) {
     try {
       await api.post('/api/v1/notifications/read-all');
 
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+      setNotifications((prev) =>
+        (Array.isArray(prev) ? prev : []).map((n) => ({
+          ...n,
+          read: true,
+          isRead: true,
+        })),
+      );
       setUnreadCount(0);
     } catch (err) {
       console.error('[NotificationContext] Failed to mark all notifications as read:', err?.message);
