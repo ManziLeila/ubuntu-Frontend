@@ -24,22 +24,6 @@ const LANDING_NAV = [
   { labelKey: 'land_contact', href: '#contact' },
 ];
 
-const CORRIDOR_CARDS = [
-  { from: 'Rwanda', to: 'Kenya', country: 'Kenya', speed: 'Same day', method: 'Mobile wallet & bank' },
-  { from: 'Rwanda', to: 'Uganda', country: 'Uganda', speed: 'Minutes', method: 'Mobile money & cash' },
-  { from: 'Rwanda', to: 'UAE', country: 'United Arab Emirates', speed: 'Same day', method: 'Bank transfer' },
-  { from: 'Rwanda', to: 'Tanzania', country: 'Tanzania', speed: 'Same day', method: 'Mobile money & bank' },
-  { from: 'Rwanda', to: 'Rwanda', country: 'Within Rwanda', speed: 'Minutes', method: 'Local transfer' },
-];
-
-const RATE_ROWS = [
-  { pair: 'Rwanda -> Kenya', rate: 'Live rate', fee: 'Low spread', delivery: 'Wallet or bank' },
-  { pair: 'Rwanda -> Uganda', rate: 'Live rate', fee: 'Clear upfront', delivery: 'Cash or wallet' },
-  { pair: 'Rwanda -> UAE', rate: 'Live rate', fee: 'Competitive', delivery: 'Bank transfer' },
-  { pair: 'Rwanda -> Tanzania', rate: 'Live rate', fee: 'Transparent fee', delivery: 'Mobile money' },
-  { pair: 'Rwanda -> Rwanda', rate: '1:1 local', fee: 'Transparent fee', delivery: 'Local transfer' },
-];
-
 const CONTACT_INFO = {
   phoneDisplay: '250785914985',
   phoneHref: '+250785914985',
@@ -112,6 +96,20 @@ export default function LandingPage() {
 
   const C = theme === 'dark' ? DARK : LIGHT;
   const isDark = theme === 'dark';
+  const corridorCards = [
+    { from: 'Rwanda', to: 'Kenya', country: 'Kenya', speed: t.land_same_day, method: t.land_mobile_wallet_bank },
+    { from: 'Rwanda', to: 'Uganda', country: 'Uganda', speed: t.land_minutes, method: t.land_mobile_money_cash },
+    { from: 'Rwanda', to: 'UAE', country: 'United Arab Emirates', speed: t.land_same_day, method: t.land_bank_transfer },
+    { from: 'Rwanda', to: 'Tanzania', country: 'Tanzania', speed: t.land_same_day, method: t.land_mobile_money_bank },
+    { from: 'Rwanda', to: 'Rwanda', country: t.land_within_rwanda, speed: t.land_minutes, method: t.land_local_transfer },
+  ];
+  const rateRows = [
+    { pair: 'Rwanda -> Kenya', rate: t.land_live_rate, fee: t.land_low_spread, delivery: t.land_wallet_or_bank },
+    { pair: 'Rwanda -> Uganda', rate: t.land_live_rate, fee: t.land_clear_upfront, delivery: t.land_cash_or_wallet },
+    { pair: 'Rwanda -> UAE', rate: t.land_live_rate, fee: t.land_competitive, delivery: t.land_bank_transfer },
+    { pair: 'Rwanda -> Tanzania', rate: t.land_live_rate, fee: t.land_transparent_fee, delivery: t.land_mobile_money },
+    { pair: 'Rwanda -> Rwanda', rate: t.land_one_to_one_local, fee: t.land_transparent_fee, delivery: t.land_local_transfer },
+  ];
 
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
@@ -330,13 +328,13 @@ export default function LandingPage() {
           {/* Floating stat cards — hidden on mobile via CSS */}
           <div className="float-card card-float" style={{ position: 'absolute', left: '3%', top: '36%', background: C.cardBg, border: `1px solid ${C.cardBdr}`, borderRadius: 20, padding: '20px 24px', minWidth: 185, boxShadow: C.cardShadow, backdropFilter: isDark ? 'blur(16px)' : 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>Clear pricing</span>
+              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>{t.land_clear_pricing}</span>
               <div style={{ width: 26, height: 26, borderRadius: '50%', background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <CheckCircle2 size={13} style={{ color: C.gold }} />
               </div>
             </div>
-            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>Know before you send</div>
-            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>Rates, fees, and delivery options are shown upfront.</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>{t.land_know_before_send}</div>
+            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>{t.land_clear_pricing_desc}</div>
             <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: C.cardBdr }}>
               <div style={{ width: '84%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
             </div>
@@ -344,13 +342,13 @@ export default function LandingPage() {
 
           <div className="float-card card-float2" style={{ position: 'absolute', right: '3%', top: '44%', background: C.cardBg, border: `1px solid ${C.cardBdr}`, borderRadius: 20, padding: '20px 24px', minWidth: 170, boxShadow: C.cardShadow, backdropFilter: isDark ? 'blur(16px)' : 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>Transfer support</span>
+              <span style={{ fontSize: 11, color: C.textSub, fontWeight: 700 }}>{t.land_transfer_support}</span>
               <div style={{ width: 26, height: 26, borderRadius: '50%', background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Headphones size={13} style={{ color: C.gold }} />
               </div>
             </div>
-            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>Help when it matters</div>
-            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>Speak with the Kigali team for account and transfer help.</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: C.text, letterSpacing: '-.02em' }}>{t.land_help_matters}</div>
+            <div style={{ fontSize: 11, color: C.gold, marginTop: 6, fontWeight: 700, lineHeight: 1.45 }}>{t.land_transfer_support_desc}</div>
             <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: C.cardBdr }}>
               <div style={{ width: '78%', height: '100%', borderRadius: 2, background: `linear-gradient(90deg,${C.gold},${C.goldViv})` }} />
             </div>
@@ -361,10 +359,10 @@ export default function LandingPage() {
         <section style={{ borderTop: `1px solid ${C.statsBdr}`, borderBottom: `1px solid ${C.statsBdr}`, padding: '40px 20px', display: 'flex', justifyContent: 'center', background: C.statsBg }}>
           <div className="stats-grid" style={{ maxWidth: 900, width: '100%', display: 'grid', gap: 0 }}>
             {[
-              { icon: ShieldCheck, title: 'Verified transfers', label: 'KYC and AML checks protect every account.' },
-              { icon: Globe2, title: 'Regional reach', label: 'Send from Rwanda to key African corridors.' },
-              { icon: Clock, title: 'Real-time tracking', label: 'Follow each transfer from request to payout.' },
-              { icon: Headphones, title: 'Local assistance', label: 'Get support from the Kigali office team.' },
+              { icon: ShieldCheck, title: t.land_stat_verified_title, label: t.land_stat_verified_desc },
+              { icon: Globe2, title: t.land_stat_reach_title, label: t.land_stat_reach_desc },
+              { icon: Clock, title: t.land_stat_tracking_title, label: t.land_stat_tracking_desc },
+              { icon: Headphones, title: t.land_stat_support_title, label: t.land_stat_support_desc },
             ].map(({ icon: Icon, title, label }, i) => (
               <div key={label} style={{ textAlign: 'center', padding: '12px 16px', borderRight: i % 2 === 0 ? `1px solid ${C.statsBdr}` : 'none', borderBottom: i < 2 ? `1px solid ${C.statsBdr}` : 'none' }}>
                 <div style={{ width: 42, height: 42, borderRadius: 14, background: C.goldPale, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: C.gold, marginBottom: 12 }}>
@@ -475,10 +473,10 @@ export default function LandingPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 28, alignItems: 'center' }}>
             <div>
               <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_about}</div>
-              <h2 style={{ fontSize: 'clamp(26px,4vw,44px)', fontWeight: 900, color: C.text, margin: '0 0 16px', lineHeight: 1.12 }}>Ubuntu International Exchange connects families across borders.</h2>
-              <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 22px' }}>We help Rwandans and the diaspora send money with confidence through secure transfers, clear pricing, live tracking, and compliant KYC/AML processes.</p>
+              <h2 style={{ fontSize: 'clamp(26px,4vw,44px)', fontWeight: 900, color: C.text, margin: '0 0 16px', lineHeight: 1.12 }}>{t.land_about_title}</h2>
+              <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 22px' }}>{t.land_about_desc}</p>
               <div style={{ display: 'grid', gap: 12 }}>
-                {['Licensed and compliance-first operations', 'Real-time transfer tracking from start to finish', 'Support for mobile money, bank transfer, and cash services'].map(item => (
+                {[t.land_about_point_1, t.land_about_point_2, t.land_about_point_3].map(item => (
                   <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.textSub, fontSize: 14 }}>
                     <CheckCircle2 size={17} style={{ color: C.gold, flexShrink: 0 }} />
                     <span>{item}</span>
@@ -488,7 +486,12 @@ export default function LandingPage() {
             </div>
             <div style={{ borderRadius: 24, padding: 28, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
-                {[['Clear fees', 'See costs before confirming'], ['Live status', 'Track each transfer'], ['Secure checks', 'KYC and AML review'], ['Local office', 'Support in Kigali']].map(([value, label]) => (
+                {[
+                  [t.land_about_card_1_title, t.land_about_card_1_desc],
+                  [t.land_about_card_2_title, t.land_about_card_2_desc],
+                  [t.land_about_card_3_title, t.land_about_card_3_desc],
+                  [t.land_about_card_4_title, t.land_about_card_4_desc],
+                ].map(([value, label]) => (
                   <div key={label} style={{ padding: 18, borderRadius: 18, background: C.statsBg, border: `1px solid ${C.statsBdr}` }}>
                     <div style={{ fontSize: 26, fontWeight: 900, color: C.text }}>{value}</div>
                     <div style={{ fontSize: 12, color: C.gold, fontWeight: 700, marginTop: 6 }}>{label}</div>
@@ -502,11 +505,11 @@ export default function LandingPage() {
         <section id="corridors" style={{ scrollMarginTop: 90, maxWidth: 1100, margin: '0 auto', padding: '80px 24px' }}>
           <div style={{ textAlign: 'center', marginBottom: 42 }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_corridors}</div>
-            <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px' }}>Popular corridors from Rwanda</h2>
-            <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.7, maxWidth: 620, margin: '0 auto' }}>Send to key regional and international destinations with reliable payout options for your recipient.</p>
+            <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px' }}>{t.land_corridors_title}</h2>
+            <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.7, maxWidth: 620, margin: '0 auto' }}>{t.land_corridors_desc}</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 18 }}>
-            {CORRIDOR_CARDS.map(card => (
+            {corridorCards.map(card => (
               <article key={card.to} className="feat-card" style={{ padding: 24, borderRadius: 22, background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
                   <div style={{ fontSize: 20, fontWeight: 900, color: C.text }}>{card.from}</div>
@@ -514,8 +517,8 @@ export default function LandingPage() {
                   <div style={{ fontSize: 20, fontWeight: 900, color: C.gold }}>{card.to}</div>
                 </div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: C.text, marginBottom: 8 }}>{card.country}</div>
-                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>Delivery: {card.speed}</div>
-                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>Payout: {card.method}</div>
+                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>{t.land_delivery}: {card.speed}</div>
+                <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6 }}>{t.land_payout}: {card.method}</div>
               </article>
             ))}
           </div>
@@ -529,8 +532,8 @@ export default function LandingPage() {
               <p style={{ fontSize: 15, color: C.textSub, lineHeight: 1.7, margin: 0 }}>{t.land_rates_desc}</p>
             </div>
             <div style={{ display: 'grid' }}>
-              {RATE_ROWS.map((row, index) => (
-                <div key={row.pair} style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr 1fr', gap: 12, padding: '18px 24px', borderBottom: index === RATE_ROWS.length - 1 ? 'none' : `1px solid ${C.statsBdr}`, alignItems: 'center' }}>
+              {rateRows.map((row, index) => (
+                <div key={row.pair} style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr 1fr', gap: 12, padding: '18px 24px', borderBottom: index === rateRows.length - 1 ? 'none' : `1px solid ${C.statsBdr}`, alignItems: 'center' }}>
                   <div style={{ fontWeight: 900, color: C.text }}>{row.pair}</div>
                   <div style={{ color: C.textSub, fontSize: 14 }}>{row.rate}</div>
                   <div style={{ color: C.textSub, fontSize: 14 }}>{row.fee}</div>
