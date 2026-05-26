@@ -88,6 +88,15 @@ export default function DashboardLayout({ children, title = '' }) {
           color: ${text} !important;
           border-color: ${bdr} !important;
         }
+        select option {
+          background: ${isLight ? '#ffffff' : '#0f1e38'} !important;
+          color: ${isLight ? '#111827' : '#f8fafc'} !important;
+        }
+        select option:checked,
+        select option:hover {
+          background: ${isLight ? '#dbeafe' : '#1f3a5f'} !important;
+          color: ${isLight ? '#111827' : '#ffffff'} !important;
+        }
         input::placeholder, textarea::placeholder { color: ${sub} !important; }
         label { color: ${isLight ? 'rgba(22,33,64,.65)' : 'rgba(245,240,232,.7)'} !important; }
         .db-main { padding: 28px; }
