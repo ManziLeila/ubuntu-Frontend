@@ -5,12 +5,15 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import Link from 'next/link';
 import { useNotifications } from '../../contexts/NotificationContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import clsx from 'clsx';
 
 export default function NotificationBell() {
   const { notifications, unreadCount, markAllRead } = useNotifications();
+  const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const isDark = theme === 'dark';
 
   // Close on outside click
   useEffect(() => {
@@ -24,6 +27,40 @@ export default function NotificationBell() {
   }, []);
 
   const preview = Array.isArray(notifications) ? notifications.slice(0, 5) : [];
+  const styles = {
+    panel: {
+      background: isDark ? '#0f1a2b' : '#ffffff',
+      borderColor: isDark ? 'rgba(240,226,196,.16)' : 'rgba(17,24,39,.10)',
+      color: isDark ? '#f8fafc' : '#111827',
+    },
+    headerBorder: {
+      borderColor: isDark ? 'rgba(240,226,196,.14)' : '#e5e7eb',
+    },
+    title: {
+      color: isDark ? '#f8fafc' : '#111827',
+    },
+    action: {
+      color: '#c9a870',
+    },
+    item: (read) => ({
+      background: read ? 'transparent' : isDark ? 'rgba(201,168,112,.10)' : '#fff7ed',
+    }),
+    itemTitle: {
+      color: isDark ? '#f8fafc' : '#111827',
+    },
+    itemBody: {
+      color: isDark ? 'rgba(248,250,252,.76)' : '#374151',
+    },
+    itemTime: {
+      color: isDark ? 'rgba(248,250,252,.54)' : '#6b7280',
+    },
+    empty: {
+      color: isDark ? 'rgba(248,250,252,.62)' : '#6b7280',
+    },
+    footerBorder: {
+      borderColor: isDark ? 'rgba(240,226,196,.14)' : '#e5e7eb',
+    },
+  };
 
   return (
     <div className="relative" ref={ref}>
@@ -43,10 +80,10 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-80 rounded-xl shadow-xl border z-50 overflow-hidden" style={styles.panel}>
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-50">
-            <span className="text-sm font-semibold text-gray-800">
+          <div className="flex items-center justify-between px-4 py-3 border-b" style={styles.headerBorder}>
+            <span className="text-sm font-semibold" style={styles.title}>
               Notifications
               {unreadCount > 0 && (
                 <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-600">
@@ -57,7 +94,8 @@ export default function NotificationBell() {
             {unreadCount > 0 && (
               <button
                 onClick={markAllRead}
-                className="flex items-center gap-1 text-xs text-brand-600 hover:text-brand-700 font-medium transition-colors"
+                className="flex items-center gap-1 text-xs font-medium transition-colors"
+                style={styles.action}
               >
                 <CheckCheck size={13} />
                 Mark all read
@@ -68,7 +106,7 @@ export default function NotificationBell() {
           {/* List */}
           <ul className="divide-y divide-gray-50 max-h-72 overflow-y-auto">
             {preview.length === 0 ? (
-              <li className="px-4 py-8 text-center text-sm text-gray-400">
+              <li className="px-4 py-8 text-center text-sm" style={styles.empty}>
                 No notifications yet
               </li>
             ) : (
@@ -76,9 +114,9 @@ export default function NotificationBell() {
                 <li
                   key={n.id}
                   className={clsx(
-                    'px-4 py-3 hover:bg-gray-50 transition-colors cursor-default',
-                    !n.read && 'bg-brand-50'
+                    'px-4 py-3 transition-colors cursor-default',
                   )}
+                  style={styles.item(n.read)}
                 >
                   <div className="flex items-start gap-2.5">
                     {!n.read && (
@@ -86,11 +124,11 @@ export default function NotificationBell() {
                     )}
                     {n.read && <span className="mt-1.5 flex-shrink-0 h-2 w-2" />}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-800 truncate">{n.title}</p>
+                      <p className="text-sm font-medium truncate" style={styles.itemTitle}>{n.title}</p>
                       {n.body && (
-                        <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{n.body}</p>
+                        <p className="text-xs mt-0.5 line-clamp-2" style={styles.itemBody}>{n.body}</p>
                       )}
-                      <p className="text-[11px] text-gray-400 mt-1">
+                      <p className="text-[11px] mt-1" style={styles.itemTime}>
                         {formatDistanceToNow(new Date(n.createdAt || n.timestamp || Date.now()), {
                           addSuffix: true,
                         })}
@@ -103,11 +141,12 @@ export default function NotificationBell() {
           </ul>
 
           {/* Footer */}
-          <div className="border-t border-gray-50 px-4 py-2.5">
+          <div className="border-t px-4 py-2.5" style={styles.footerBorder}>
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="block text-center text-xs font-medium text-brand-600 hover:text-brand-700 transition-colors"
+              className="block text-center text-xs font-medium transition-colors"
+              style={styles.action}
             >
               View all notifications
             </Link>
