@@ -115,14 +115,22 @@ export default function KycPage() {
   if (kycStatus === 'APPROVED' || kycStatus === 'UNDER_REVIEW') {
     const cfg = STATUS_CONFIG[kycStatus];
     const Icon = cfg.icon;
+    const message =
+      kycStatus === 'APPROVED'
+        ? 'Your identity is verified. You can now send money.'
+        : 'Your KYC is under admin review. You will receive an email after approval or rejection.';
+
     return (
       <div style={{ maxWidth: 640 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 800, color: '#f0e2c4', marginBottom: 24 }}>KYC Verification</h1>
-        <div style={{ borderRadius: 16, padding: 28, background: cfg.bg, border: `1px solid ${cfg.color}30`, display: 'flex', gap: 16 }}>
+        <h1 style={styles.statusHeading}>KYC Verification</h1>
+        <div style={{ ...styles.statusCard, background: cfg.bg, border: `1px solid ${cfg.color}40` }}>
           <Icon size={30} color={cfg.color} />
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}><p style={{ fontWeight: 700, color: '#f0e2c4', fontSize: 16, margin: 0 }}>Verification Status</p><Badge variant={cfg.badge}>{cfg.label}</Badge></div>
-            <p style={{ fontSize: 14, color: 'rgba(245,240,232,.55)', margin: 0 }}>{kycStatus === 'APPROVED' ? 'Your identity is verified. You can now send money.' : 'Your KYC is under admin review. You will receive an email after approval or rejection.'}</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+              <p style={styles.statusTitle}>Verification Status</p>
+              <Badge variant={cfg.badge}>{cfg.label}</Badge>
+            </div>
+            <p style={styles.statusMessage}>{message}</p>
           </div>
         </div>
       </div>
@@ -191,6 +199,31 @@ function getKycStyles(isDark) {
     },
     headingColor: isDark ? '#fbbf24' : '#b45309',
     subtleText: isDark ? '#d1d5db' : '#374151',
+    statusHeading: {
+      fontSize: 22,
+      fontWeight: 800,
+      color: isDark ? '#fef3c7' : '#111827',
+      marginBottom: 24,
+    },
+    statusCard: {
+      borderRadius: 16,
+      padding: 28,
+      display: 'flex',
+      gap: 16,
+      boxShadow: isDark ? '0 18px 45px rgba(0,0,0,.24)' : '0 12px 28px rgba(17,24,39,.08)',
+    },
+    statusTitle: {
+      fontWeight: 800,
+      color: isDark ? '#f8fafc' : '#111827',
+      fontSize: 16,
+      margin: 0,
+    },
+    statusMessage: {
+      fontSize: 14,
+      color: isDark ? '#d1d5db' : '#374151',
+      margin: 0,
+      lineHeight: 1.5,
+    },
     label: {
       display: 'block',
       fontSize: 13,
