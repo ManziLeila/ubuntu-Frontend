@@ -79,9 +79,16 @@ function AuthenticatedImage({ src, alt }) {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-      <img src={objectUrl} alt={alt} className="mx-auto max-h-[520px] w-full object-contain" />
-    </div>
+    <a
+      href={objectUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="block rounded-xl border border-gray-200 bg-gray-50 p-3 transition hover:border-brand-500 hover:shadow-lg"
+      title="Open document in a new tab"
+    >
+      <img src={objectUrl} alt={alt} className="mx-auto max-h-[680px] w-full object-contain" />
+      <p className="mt-3 text-center text-xs font-semibold text-brand-600">Click document to open full size</p>
+    </a>
   );
 }
 
@@ -101,20 +108,6 @@ function FieldGrid({ title, data }) {
         ))}
       </div>
     </section>
-  );
-}
-
-function OcrPanel({ ocr }) {
-  if (!ocr) return null;
-  const { submitted, extracted, providerCheck, warnings, ...rest } = ocr;
-
-  return (
-    <div className="space-y-3">
-      <FieldGrid title="Submitted Details" data={submitted} />
-      <FieldGrid title="Extracted Details" data={extracted} />
-      <FieldGrid title="Provider Check" data={providerCheck} />
-      <FieldGrid title="Other OCR Data" data={{ ...rest, warnings }} />
-    </div>
   );
 }
 
@@ -188,7 +181,7 @@ export default function AdminKycReviewPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.15fr)_420px] gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.35fr)_380px] gap-6">
         <div className="space-y-5">
           <section className="bg-white rounded-xl border border-gray-200 p-5">
             <h2 className="font-semibold text-gray-900 mb-4">Applicant Info</h2>
@@ -244,8 +237,7 @@ export default function AdminKycReviewPage() {
                     </div>
                   </div>
                 )}
-
-                <OcrPanel ocr={ocr} />
+                <FieldGrid title="Submitted Details" data={ocr?.submitted} />
               </section>
             );
           })}
