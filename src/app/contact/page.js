@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import LogoBadge from '../../components/brand/LogoBadge';
 import Footer from '../../components/layout/Footer';
+import { useLang } from '../../contexts/LanguageContext';
 
 const CONTACT_INFO = {
   phoneDisplay: '250785914985',
@@ -24,6 +25,7 @@ const colors = {
 };
 
 export default function ContactPage() {
+  const { t } = useLang();
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`;
 
   return (
@@ -53,27 +55,23 @@ export default function ContactPage() {
             <span>Ubuntu International Exchange Ltd</span>
           </Link>
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: colors.gold, textDecoration: 'none', fontWeight: 800 }}>
-            <ArrowLeft size={16} /> Home
+            <ArrowLeft size={16} /> {t.land_home}
           </Link>
         </nav>
 
         <section className="contact-card">
           <div className="contact-grid">
             <div className="contact-pad" style={{ background: '#f8fafc', borderRight: `1px solid ${colors.border}` }}>
-              <div style={{ fontSize: 12, fontWeight: 900, color: colors.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>Contact</div>
+              <div style={{ fontSize: 12, fontWeight: 900, color: colors.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_contact}</div>
               <h1 style={{ fontSize: 'clamp(32px,5vw,54px)', lineHeight: 1.05, margin: '0 0 18px', fontWeight: 900 }}>
-                Contact Ubuntu International Exchange Ltd
+                {t.contact_heading}
               </h1>
               <p style={{ fontSize: 17, lineHeight: 1.75, color: colors.muted, margin: '0 0 28px' }}>
-                Reach our Kigali office for money transfer support, agent onboarding, rates, compliance questions, and account verification assistance.
+                {t.contact_desc}
               </p>
 
               <div style={{ display: 'grid', gap: 13 }}>
-                {[
-                  'Money transfer and payout assistance',
-                  'Agent application and onboarding support',
-                  'KYC, AML, and account verification guidance',
-                ].map(item => (
+                {[t.contact_support_1, t.contact_support_2, t.contact_support_3].map(item => (
                   <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: colors.muted, fontSize: 15, fontWeight: 700 }}>
                     <CheckCircle2 size={18} style={{ color: colors.gold, flexShrink: 0 }} />
                     <span>{item}</span>
@@ -84,19 +82,19 @@ export default function ContactPage() {
               <div style={{ marginTop: 30, padding: 20, borderRadius: 18, background: colors.pale, border: '1px solid rgba(184,144,64,.28)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: colors.gold, fontWeight: 900, marginBottom: 7 }}>
                   <Clock size={18} />
-                  <span>Office hours</span>
+                  <span>{t.contact_hours}</span>
                 </div>
-                <p style={{ margin: 0, color: colors.muted, lineHeight: 1.65, fontSize: 14 }}>{CONTACT_INFO.hours}</p>
+                <p style={{ margin: 0, color: colors.muted, lineHeight: 1.65, fontSize: 14 }}>{t.contact_hours_desc}</p>
               </div>
             </div>
 
             <div className="contact-pad" style={{ display: 'grid', gap: 16, alignContent: 'center' }}>
               {[
-                { icon: Phone, label: 'Telephone', value: CONTACT_INFO.phoneDisplay, href: `tel:${CONTACT_INFO.phoneHref}` },
-                { icon: Mail, label: 'Email', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
-                { icon: MapPin, label: 'Office address', value: CONTACT_INFO.address, href: mapHref },
+                { icon: Phone, label: t.contact_phone, value: CONTACT_INFO.phoneDisplay, href: `tel:${CONTACT_INFO.phoneHref}` },
+                { icon: Mail, label: t.contact_email, value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+                { icon: MapPin, label: t.contact_office, value: CONTACT_INFO.address, href: mapHref },
               ].map(({ icon: Icon, label, value, href }) => (
-                <a key={label} href={href} target={label === 'Office address' ? '_blank' : undefined} rel={label === 'Office address' ? 'noreferrer' : undefined} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: 20, borderRadius: 18, border: `1px solid ${colors.border}`, background: '#fff', color: colors.ink, textDecoration: 'none' }}>
+                <a key={label} href={href} target={value === CONTACT_INFO.address ? '_blank' : undefined} rel={value === CONTACT_INFO.address ? 'noreferrer' : undefined} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: 20, borderRadius: 18, border: `1px solid ${colors.border}`, background: '#fff', color: colors.ink, textDecoration: 'none' }}>
                   <span style={{ width: 44, height: 44, borderRadius: 14, background: colors.pale, color: colors.gold, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Icon size={19} />
                   </span>
@@ -109,10 +107,10 @@ export default function ContactPage() {
 
               <div className="contact-action-row">
                 <a href={`tel:${CONTACT_INFO.phoneHref}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, background: `linear-gradient(135deg,${colors.gold},${colors.gold2})`, color: '#fff', textDecoration: 'none', fontWeight: 900 }}>
-                  <Phone size={16} /> Call office
+                  <Phone size={16} /> {t.contact_call}
                 </a>
                 <a href={`mailto:${CONTACT_INFO.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, border: '1.5px solid rgba(184,144,64,.32)', color: colors.ink, textDecoration: 'none', fontWeight: 900 }}>
-                  <Mail size={16} /> Send email
+                  <Mail size={16} /> {t.contact_email_us}
                 </a>
               </div>
             </div>

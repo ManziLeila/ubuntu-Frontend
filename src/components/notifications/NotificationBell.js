@@ -6,11 +6,13 @@ import { formatDistanceToNow } from 'date-fns';
 import Link from 'next/link';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useAuth } from '../../contexts/AuthContext';
 import clsx from 'clsx';
 
 export default function NotificationBell() {
   const { notifications, unreadCount, markAllRead } = useNotifications();
   const { theme } = useTheme();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const isDark = theme === 'dark';
@@ -27,6 +29,7 @@ export default function NotificationBell() {
   }, []);
 
   const preview = Array.isArray(notifications) ? notifications.slice(0, 5) : [];
+  const getActionUrl = (notification) => notification?.data?.actionUrl || notification?.data?.url || null;
   const styles = {
     panel: {
       background: isDark ? '#0f1a2b' : '#ffffff',
@@ -128,6 +131,16 @@ export default function NotificationBell() {
                       {n.body && (
                         <p className="text-xs mt-0.5 line-clamp-2" style={styles.itemBody}>{n.body}</p>
                       )}
+                      {getActionUrl(n) && (
+                        <a
+                          href={getActionUrl(n)}
+                          className="inline-block text-xs font-semibold mt-1"
+                          style={styles.action}
+                          onClick={() => setOpen(false)}
+                        >
+                          View details
+                        </a>
+                      )}
                       <p className="text-[11px] mt-1" style={styles.itemTime}>
                         {formatDistanceToNow(new Date(n.createdAt || n.timestamp || Date.now()), {
                           addSuffix: true,
@@ -143,12 +156,12 @@ export default function NotificationBell() {
           {/* Footer */}
           <div className="border-t px-4 py-2.5" style={styles.footerBorder}>
             <Link
-              href="/notifications"
+              href={user?.role === 'admin' ? '/admin/kyc' : '/client/dashboard'}
               onClick={() => setOpen(false)}
               className="block text-center text-xs font-medium transition-colors"
               style={styles.action}
             >
-              View all notifications
+              {user?.role === 'admin' ? 'View KYC queue' : 'Back to dashboard'}
             </Link>
           </div>
         </div>

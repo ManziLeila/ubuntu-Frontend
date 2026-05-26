@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { api } from '../../../lib/api';
 import { useSocket } from '../../../contexts/SocketContext';
 import { useTheme } from '../../../contexts/ThemeContext';
+import { useLang } from '../../../contexts/LanguageContext';
 import Spinner from '../../../components/ui/Spinner';
 import Badge from '../../../components/ui/Badge';
 
@@ -51,6 +52,7 @@ function UploadBox({ label, icon: Icon, file, onChange, styles }) {
 export default function KycPage() {
   const { socket } = useSocket();
   const { theme } = useTheme();
+  const { t } = useLang();
   const styles = getKycStyles(theme === 'dark');
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -117,18 +119,19 @@ export default function KycPage() {
     const Icon = cfg.icon;
     const message =
       kycStatus === 'APPROVED'
-        ? 'Your identity is verified. You can now send money.'
-        : 'Your KYC is under admin review. You will receive an email after approval or rejection.';
+        ? t.kyc_approved
+        : t.kyc_under_review;
+    const statusLabel = kycStatus === 'APPROVED' ? t.status_approved : t.status_under_review;
 
     return (
       <div style={{ maxWidth: 640 }}>
-        <h1 style={styles.statusHeading}>KYC Verification</h1>
+        <h1 style={styles.statusHeading}>{t.kyc_verification}</h1>
         <div style={{ ...styles.statusCard, background: cfg.bg, border: `1px solid ${cfg.color}40` }}>
           <Icon size={30} color={cfg.color} />
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-              <p style={styles.statusTitle}>Verification Status</p>
-              <Badge variant={cfg.badge}>{cfg.label}</Badge>
+              <p style={styles.statusTitle}>{t.kyc_verification_status}</p>
+              <Badge variant={cfg.badge}>{statusLabel}</Badge>
             </div>
             <p style={styles.statusMessage}>{message}</p>
           </div>
@@ -142,8 +145,8 @@ export default function KycPage() {
     <div style={{ maxWidth: 820, margin: '0 auto' }}>
       <div style={styles.card}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: styles.headingColor, margin: 0 }}>KYC Verification</h1>
-          <p style={{ fontSize: 14, color: styles.subtleText, marginTop: 8 }}>Submit the following to initiate KYC process</p>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: styles.headingColor, margin: 0 }}>{t.kyc_verification}</h1>
+          <p style={{ fontSize: 14, color: styles.subtleText, marginTop: 8 }}>{t.kyc_submit_intro}</p>
         </div>
 
         {(kycStatus === 'REJECTED' || kycStatus === 'REQUIRES_DOCS') && (

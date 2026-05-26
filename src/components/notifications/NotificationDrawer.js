@@ -41,6 +41,7 @@ export default function NotificationDrawer({ isOpen, onClose }) {
 
   const totalPages = Math.max(1, Math.ceil(notifications.length / PAGE_SIZE));
   const paged = notifications.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const getActionUrl = (notification) => notification?.data?.actionUrl || notification?.data?.url || null;
   const styles = {
     panel: {
       background: isDark ? '#0f1a2b' : '#ffffff',
@@ -156,6 +157,16 @@ export default function NotificationDrawer({ isOpen, onClose }) {
                     </div>
                     {n.body && (
                       <p className="text-xs mt-0.5 line-clamp-3" style={styles.itemBody}>{n.body}</p>
+                    )}
+                    {getActionUrl(n) && (
+                      <a
+                        href={getActionUrl(n)}
+                        className="inline-block text-xs font-semibold mt-1"
+                        style={styles.action}
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        View details
+                      </a>
                     )}
                     <p className="text-[11px] mt-1.5" style={styles.itemTime}>
                       {formatDistanceToNow(new Date(n.createdAt || n.timestamp || Date.now()), {

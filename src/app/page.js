@@ -525,8 +525,8 @@ export default function LandingPage() {
           <div style={{ borderRadius: 28, overflow: 'hidden', background: C.cardBg, border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
             <div style={{ padding: '34px 28px', background: C.statsBg, borderBottom: `1px solid ${C.statsBdr}` }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 12 }}>{t.land_rates}</div>
-              <h2 style={{ fontSize: 'clamp(25px,4vw,40px)', fontWeight: 900, color: C.text, margin: '0 0 10px' }}>Transparent rates before you send</h2>
-              <p style={{ fontSize: 15, color: C.textSub, lineHeight: 1.7, margin: 0 }}>Rates are refreshed regularly and displayed before confirmation, so you always know the amount your recipient receives.</p>
+              <h2 style={{ fontSize: 'clamp(25px,4vw,40px)', fontWeight: 900, color: C.text, margin: '0 0 10px' }}>{t.land_rates_title}</h2>
+              <p style={{ fontSize: 15, color: C.textSub, lineHeight: 1.7, margin: 0 }}>{t.land_rates_desc}</p>
             </div>
             <div style={{ display: 'grid' }}>
               {RATE_ROWS.map((row, index) => (
@@ -546,10 +546,10 @@ export default function LandingPage() {
             <div className="contact-grid">
               <div className="contact-intro contact-pad" style={{ padding: '44px 36px', background: isDark ? 'rgba(201,168,112,.06)' : '#f8fafc', borderColor: C.statsBdr }}>
                 <div style={{ fontSize: 12, fontWeight: 800, color: C.gold, letterSpacing: '.12em', textTransform: 'uppercase', marginBottom: 14 }}>{t.land_contact}</div>
-                <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px', lineHeight: 1.12 }}>Contact Ubuntu International Exchange Ltd</h2>
-                <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 26px' }}>For transfer assistance, agent onboarding, rates, compliance, or account verification, contact our Kigali office. Our team will review your request and guide you through the correct next step.</p>
+                <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: C.text, margin: '0 0 14px', lineHeight: 1.12 }}>{t.contact_heading}</h2>
+                <p style={{ fontSize: 16, color: C.textSub, lineHeight: 1.75, margin: '0 0 26px' }}>{t.contact_desc}</p>
                 <div style={{ display: 'grid', gap: 12 }}>
-                  {['Money transfer and payout support', 'Agent application and onboarding assistance', 'KYC, AML, and account verification guidance'].map(item => (
+                  {[t.contact_support_1, t.contact_support_2, t.contact_support_3].map(item => (
                     <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.textSub, fontSize: 14, fontWeight: 700, lineHeight: 1.45 }}>
                       <CheckCircle2 size={17} style={{ color: C.gold, flexShrink: 0 }} />
                       <span>{item}</span>
@@ -559,32 +559,32 @@ export default function LandingPage() {
                 <div style={{ marginTop: 30, padding: 20, borderRadius: 18, background: C.goldPale, border: `1px solid ${C.goldBdr}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: C.gold, fontWeight: 900, marginBottom: 6 }}>
                     <Clock size={18} />
-                    <span>Office hours</span>
+                    <span>{t.contact_hours}</span>
                   </div>
-                  <p style={{ color: C.textSub, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{CONTACT_INFO.hours}. For faster service, include your full name, country, and the reason for your inquiry.</p>
+                  <p style={{ color: C.textSub, fontSize: 14, lineHeight: 1.65, margin: 0 }}>{t.contact_hours_desc}</p>
                 </div>
               </div>
               <div className="contact-pad" style={{ display: 'grid', gap: 14, padding: '44px 36px', alignContent: 'center' }}>
                 {[
-                  { icon: Phone, label: 'Telephone', value: CONTACT_INFO.phoneDisplay, href: `tel:${CONTACT_INFO.phoneHref}`, note: 'Speak directly with the office team.' },
-                  { icon: Mail, label: 'Email', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}`, note: 'Best for documents and detailed inquiries.' },
-                  { icon: MapPin, label: 'Registered office', value: CONTACT_INFO.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`, note: 'Open in Google Maps for directions.' },
+                  { icon: Phone, label: t.contact_phone, value: CONTACT_INFO.phoneDisplay, href: `tel:${CONTACT_INFO.phoneHref}`, note: t.contact_phone_note },
+                  { icon: Mail, label: t.contact_email, value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}`, note: t.contact_email_note },
+                  { icon: MapPin, label: t.contact_office, value: CONTACT_INFO.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`, note: t.contact_office_note },
                 ].map(({ icon: Icon, label, value, href, note }) => (
                   <div key={label} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: 20, borderRadius: 18, background: isDark ? 'rgba(255,255,255,.025)' : '#fff', border: `1.5px solid ${C.cardBdr}`, boxShadow: C.cardShadow }}>
                     <div style={{ width: 44, height: 44, borderRadius: 14, background: C.goldPale, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.gold, flexShrink: 0 }}><Icon size={19} /></div>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 12, color: C.textSub, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em' }}>{label}</div>
-                      <a href={href} target={label === 'Registered office' ? '_blank' : undefined} rel={label === 'Registered office' ? 'noreferrer' : undefined} style={{ display: 'inline-block', fontSize: 16, color: C.text, fontWeight: 900, marginTop: 5, textDecoration: 'none', lineHeight: 1.45, wordBreak: 'break-word' }}>{value}</a>
+                      <a href={href} target={value === CONTACT_INFO.address ? '_blank' : undefined} rel={value === CONTACT_INFO.address ? 'noreferrer' : undefined} style={{ display: 'inline-block', fontSize: 16, color: C.text, fontWeight: 900, marginTop: 5, textDecoration: 'none', lineHeight: 1.45, wordBreak: 'break-word' }}>{value}</a>
                       <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 6 }}>{note}</div>
                     </div>
                   </div>
                 ))}
                 <div className="contact-actions" style={{ marginTop: 10 }}>
                   <a href={`tel:${CONTACT_INFO.phoneHref}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, background: `linear-gradient(135deg,${C.gold},${C.goldViv})`, color: '#fff', textDecoration: 'none', fontWeight: 900 }}>
-                    <Phone size={16} /> Call office
+                    <Phone size={16} /> {t.contact_call}
                   </a>
                   <a href={`mailto:${CONTACT_INFO.email}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 20px', borderRadius: 999, border: `1.5px solid ${C.goldBdr}`, color: C.text, textDecoration: 'none', fontWeight: 900 }}>
-                    <Mail size={16} /> Email us
+                    <Mail size={16} /> {t.contact_email_us}
                   </a>
                 </div>
               </div>

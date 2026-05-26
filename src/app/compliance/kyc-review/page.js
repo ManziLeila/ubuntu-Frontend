@@ -23,7 +23,7 @@ export default function ComplianceKycListPage() {
       if (status !== 'All') params.set('status', status);
       const r = await api.get(`/api/v1/kyc/admin/applications?${params}`);
       const d = r.data.data ?? r.data;
-      setApps(Array.isArray(d) ? d : d.applications ?? []);
+      setApps(Array.isArray(d) ? d : d.items ?? d.applications ?? []);
       setTotal(d.total ?? 0);
     } catch { setApps([]); } finally { setLoading(false); }
   }, [page, status]);
