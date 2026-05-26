@@ -16,6 +16,49 @@
   }
 }
 
+@keyframes ubuntu-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(.96);
+    filter: blur(5px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0) scale(1.01);
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ubuntu-toast-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(.97);
+    filter: blur(4px);
+  }
+}
+
+.ubuntu-toast {
+  animation: ubuntu-toast-enter 420ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ubuntu-toast[data-visible='false'] {
+  animation: ubuntu-toast-exit 180ms ease-in both;
+}
+
+.ubuntu-toast [role='status'],
+.ubuntu-toast [aria-live] {
+  line-height: 1.45;
+}
+
 @media print {
   .no-print { display: none !important; }
   .print-only { display: block !important; }
