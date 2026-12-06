@@ -33,6 +33,13 @@ export const TRANSLATIONS = {
     nav_limits: 'Limits',
     nav_overview: 'Overview',
     nav_kyc_review: 'KYC Review',
+    nav_intelligence: 'Ubuntu Intelligence',
+    nav_settlement: 'Settlement (A1)',
+    nav_compliance_ai: 'Compliance (A2)',
+    nav_payments_ai: 'Payments (A3)',
+    nav_fraud_ai: 'Fraud Shadow (A4)',
+    nav_finance_ai: 'Finance Intel (A5)',
+    nav_board: 'Board Scorecard',
 
     // TopBar
     tb_profile: 'Profile',
@@ -256,6 +263,13 @@ export const TRANSLATIONS = {
     nav_limits: 'Limites',
     nav_overview: 'Vue d\'ensemble',
     nav_kyc_review: 'Révision KYC',
+    nav_intelligence: 'Ubuntu Intelligence',
+    nav_settlement: 'Règlement (A1)',
+    nav_compliance_ai: 'Conformité (A2)',
+    nav_payments_ai: 'Paiements (A3)',
+    nav_fraud_ai: 'Fraude (A4)',
+    nav_finance_ai: 'Finance (A5)',
+    nav_board: 'Tableau de bord Conseil',
 
     // TopBar
     tb_profile: 'Profil',
@@ -479,6 +493,13 @@ export const TRANSLATIONS = {
     nav_limits: 'Imipaka',
     nav_overview: 'Incamake',
     nav_kyc_review: 'Isuzuma rya KYC',
+    nav_intelligence: 'Ubuntu Intelligence',
+    nav_settlement: 'Settlement (A1)',
+    nav_compliance_ai: 'Compliance (A2)',
+    nav_payments_ai: 'Payments (A3)',
+    nav_fraud_ai: 'Fraud Shadow (A4)',
+    nav_finance_ai: 'Finance Intel (A5)',
+    nav_board: 'Board Scorecard',
 
     // TopBar
     tb_profile: 'Umwirondoro',

@@ -12,9 +12,14 @@ import Footer from '../components/layout/Footer';
 import LogoBadge from '../components/brand/LogoBadge';
 
 const ROLE_DASHBOARDS = {
-  client: '/client/dashboard',
-  agent:  '/agent/dashboard',
-  admin:  '/admin/dashboard',
+  client:  '/client/dashboard',
+  agent:   '/agent/dashboard',
+  admin:   '/admin/dashboard',
+  ceo:     '/intelligence/board',
+  finance: '/intelligence/settlement',
+  mlro:    '/intelligence/compliance',
+  ops:     '/intelligence/settlement',
+  tech:    '/intelligence',
 };
 
 const LANDING_NAV = [

@@ -6,10 +6,20 @@ import {
   LayoutDashboard, Send, ArrowLeftRight, ShieldCheck, Users, TrendingUp,
   UserCheck, Wallet, DollarSign, BarChart2, FileText, AlertTriangle,
   Settings, ClipboardList, Flag, BookOpen, SlidersHorizontal, Gauge,
-  Activity, ChevronLeft, ChevronRight, Ban, User,
+  Activity, ChevronLeft, ChevronRight, Ban, User, Brain, GitMerge, Landmark,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useLang } from '../../contexts/LanguageContext';
+
+const INTELLIGENCE_NAV = [
+  { key: 'nav_intelligence', href: '/intelligence', icon: Brain },
+  { key: 'nav_settlement', href: '/intelligence/settlement', icon: GitMerge },
+  { key: 'nav_compliance_ai', href: '/intelligence/compliance', icon: ShieldCheck },
+  { key: 'nav_payments_ai', href: '/intelligence/payments', icon: Activity },
+  { key: 'nav_fraud_ai', href: '/intelligence/fraud', icon: AlertTriangle },
+  { key: 'nav_finance_ai', href: '/intelligence/finance', icon: Landmark },
+  { key: 'nav_board', href: '/intelligence/board', icon: Gauge },
+];
 
 export default function Sidebar({ role = 'client', collapsed = false, onToggle, onNavClick }) {
   const pathname = usePathname();
@@ -35,6 +45,7 @@ export default function Sidebar({ role = 'client', collapsed = false, onToggle, 
     ],
     admin: [
       { key: 'nav_dashboard',  href: '/admin/dashboard',        icon: LayoutDashboard },
+      ...INTELLIGENCE_NAV,
       { key: 'nav_users',      href: '/super/users',            icon: Users },
       { key: 'nav_transfers',  href: '/admin/transfers',        icon: ArrowLeftRight },
       { key: 'nav_kyc_review', href: '/compliance/kyc-review',  icon: ShieldCheck },
@@ -48,6 +59,11 @@ export default function Sidebar({ role = 'client', collapsed = false, onToggle, 
       { key: 'nav_limits',     href: '/super/limits',           icon: SlidersHorizontal },
       { key: 'nav_overview',   href: '/super/overview',         icon: Gauge },
     ],
+    ceo: INTELLIGENCE_NAV,
+    finance: INTELLIGENCE_NAV,
+    mlro: INTELLIGENCE_NAV,
+    ops: INTELLIGENCE_NAV,
+    tech: INTELLIGENCE_NAV,
   };
 
   const items = NAV_ITEMS[role] || NAV_ITEMS.client;

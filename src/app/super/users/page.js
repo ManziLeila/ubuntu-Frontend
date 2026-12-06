@@ -8,9 +8,19 @@ import Pagination from '../../../components/ui/Pagination';
 import Spinner from '../../../components/ui/Spinner';
 import ConfirmDialog from '../../../components/ui/ConfirmDialog';
 
-const ROLES = ['All', 'client', 'agent', 'admin'];
-const ROLE_BADGE = { client: 'info', agent: 'default', admin: 'warning' };
-const ROLE_OPTIONS = ['client', 'agent', 'admin'];
+// Google sign-in creates users as client; admin assigns elevated roles here
+const ROLES = ['All', 'client', 'agent', 'admin', 'ceo', 'finance', 'mlro', 'ops', 'tech'];
+const ROLE_BADGE = {
+  client: 'info',
+  agent: 'default',
+  admin: 'warning',
+  ceo: 'warning',
+  finance: 'success',
+  mlro: 'danger',
+  ops: 'info',
+  tech: 'default',
+};
+const ROLE_OPTIONS = ['client', 'agent', 'admin', 'ceo', 'finance', 'mlro', 'ops', 'tech'];
 
 export default function SuperUsersPage() {
   const [users, setUsers]   = useState([]);

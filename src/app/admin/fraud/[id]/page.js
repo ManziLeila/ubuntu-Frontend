@@ -28,17 +28,48 @@ export default function FraudAlertDetailPage() {
   const onResolve = async (data) => {
     setResolving(true);
     try {
-      await api.put(`/api/v1/fraud/alerts/${id}/resolve`, data);
+      // Backend expects { status, resolution } — UI "resolution" options map to status
+      const statusMap = {
+        false_positive: 'FALSE_POSITIVE',
+        confirmed_fraud: 'RESOLVED',
+        user_verified: 'RESOLVED',
+        no_action: 'RESOLVED',
+      };
+      const status = statusMap[data.resolution] || 'RESOLVED';
+      const resolutionText = (data.notes || '').trim()
+        || ({
+          false_positive: 'Marked as false positive',
+          confirmed_fraud: 'Confirmed fraud',
+          user_verified: 'User verified — no fraud',
+          no_action: 'No action required',
+        }[data.resolution] || 'Resolved by admin');
+
+      await api.put(`/api/v1/fraud/alerts/${id}/resolve`, {
+        status,
+        resolution: resolutionText,
+      });
       toast.success('Alert resolved.');
       router.push('/admin/fraud');
-    } catch (err) { toast.error(err?.response?.data?.message ?? 'Failed.'); }
-    finally { setResolving(false); }
+    } catch (err) {
+      toast.error(
+        err?.response?.data?.error
+          ?? err?.response?.data?.message
+          ?? 'Failed to resolve alert.',
+      );
+    } finally { setResolving(false); }
   };
 
   if (loading) return <div className="flex justify-center py-16"><Spinner size="lg" /></div>;
   if (!alert) return <div className="text-center py-16 text-gray-400">Alert not found.</div>;
 
-  const metadata = alert.metadata ? (typeof alert.metadata === 'string' ? JSON.parse(alert.metadata) : alert.metadata) : null;
+  const details = alert.details
+    ? (typeof alert.details === 'string' ? JSON.parse(alert.details) : alert.details)
+    : (alert.metadata
+      ? (typeof alert.metadata === 'string' ? JSON.parse(alert.metadata) : alert.metadata)
+      : null);
+  const alertType = alert.type || alert.alertType || 'unknown';
+  const description = details?.description || alert.description || '—';
+  const canResolve = ['OPEN', 'INVESTIGATING'].includes(alert.status);
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
@@ -48,7 +79,7 @@ export default function FraudAlertDetailPage() {
           <h1 className="text-xl font-bold text-gray-900">Fraud Alert</h1>
           <div className="flex items-center gap-2 mt-0.5">
             <Badge variant={SEV_BADGE[alert.severity] ?? 'default'}>{alert.severity}</Badge>
-            <Badge variant={alert.status === 'RESOLVED' ? 'success' : 'warning'}>{alert.status}</Badge>
+            <Badge variant={['RESOLVED', 'FALSE_POSITIVE'].includes(alert.status) ? 'success' : 'warning'}>{alert.status}</Badge>
           </div>
         </div>
       </div>
@@ -59,15 +90,15 @@ export default function FraudAlertDetailPage() {
             <AlertTriangle className={`w-5 h-5 ${alert.severity === 'CRITICAL' || alert.severity === 'HIGH' ? 'text-red-600' : 'text-amber-600'}`} />
           </div>
           <div>
-            <p className="font-semibold capitalize">{alert.alertType?.replace(/_/g,' ')}</p>
-            <p className="text-sm text-gray-600 mt-0.5">{alert.description}</p>
+            <p className="font-semibold capitalize">{String(alertType).replace(/_/g, ' ')}</p>
+            <p className="text-sm text-gray-600 mt-0.5">{description}</p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 text-sm pt-2 border-t border-gray-100">
           {[
             ['User', alert.user?.name ?? alert.userId],
-            ['Risk Score', alert.riskScore],
+            ['Email', alert.user?.email],
             ['Created', alert.createdAt ? format(new Date(alert.createdAt), 'dd MMM yyyy HH:mm') : '—'],
             ['Transfer', alert.transferId ?? '—'],
           ].map(([k,v]) => (
@@ -75,17 +106,17 @@ export default function FraudAlertDetailPage() {
           ))}
         </div>
 
-        {metadata && (
+        {details && (
           <div className="bg-gray-50 rounded-lg p-3 text-xs space-y-1">
-            <p className="font-medium text-gray-700">Metadata</p>
-            {Object.entries(metadata).map(([k,v]) => (
-              <div key={k} className="flex justify-between"><span className="text-gray-500 capitalize">{k.replace(/_/g,' ')}</span><span className="font-medium">{JSON.stringify(v)}</span></div>
+            <p className="font-medium text-gray-700">Details</p>
+            {Object.entries(details).map(([k,v]) => (
+              <div key={k} className="flex justify-between gap-3"><span className="text-gray-500 capitalize">{k.replace(/_/g,' ')}</span><span className="font-medium text-right break-all">{typeof v === 'object' ? JSON.stringify(v) : String(v)}</span></div>
             ))}
           </div>
         )}
       </div>
 
-      {alert.status === 'OPEN' && (
+      {canResolve && (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
           <h2 className="font-semibold text-gray-900 mb-4">Resolve Alert</h2>
           <form onSubmit={handleSubmit(onResolve)} className="space-y-4">

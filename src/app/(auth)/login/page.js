@@ -20,9 +20,14 @@ const schema = z.object({
 });
 
 const ROLE_DASHBOARDS = {
-  client: '/client/dashboard',
-  agent:  '/agent/dashboard',
-  admin:  '/admin/dashboard',
+  client:  '/client/dashboard',
+  agent:   '/agent/dashboard',
+  admin:   '/admin/dashboard',
+  ceo:     '/intelligence/board',
+  finance: '/intelligence/settlement',
+  mlro:    '/intelligence/compliance',
+  ops:     '/intelligence/settlement',
+  tech:    '/intelligence',
 };
 
 export default function LoginPage() {
@@ -57,7 +62,18 @@ export default function LoginPage() {
       toast.success('Welcome back!');
       router.push(ROLE_DASHBOARDS[user.role] ?? '/');
     } catch (err) {
-      toast.error(err?.response?.data?.error ?? err?.response?.data?.message ?? 'Login failed. Check your credentials.');
+      if (!err?.response) {
+        toast.error(
+          'Cannot reach the API server. Start the backend on port 3001 (see Ubuntu-Backend README).',
+          { duration: 6000 },
+        );
+        return;
+      }
+      toast.error(
+        err.response?.data?.error ??
+          err.response?.data?.message ??
+          'Login failed. Check your credentials.',
+      );
     }
   };
 
