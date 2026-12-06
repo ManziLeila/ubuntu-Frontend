@@ -54,6 +54,22 @@ export default function SendPage() {
   const form1 = useForm({ resolver: zodResolver(step1Schema), defaultValues: { corridor: '', sendAmount: '' } });
   const form2 = useForm({ resolver: zodResolver(step2Schema) });
 
+  // Block send until admin-approved KYC
+  useEffect(() => {
+    api.get('/api/v1/kyc/status')
+      .then((r) => {
+        const status = r.data?.data?.status ?? r.data?.status;
+        if (status !== 'APPROVED') {
+          toast.error('KYC must be approved by an admin before you can send money.');
+          router.replace('/client/kyc');
+        }
+      })
+      .catch(() => {
+        toast.error('KYC verification required before sending money.');
+        router.replace('/client/kyc');
+      });
+  }, [router]);
+
   // Load beneficiaries (API returns { beneficiaries: [...] })
   useEffect(() => {
     api.get('/api/v1/beneficiaries').then(r => setBeneficiaries(r.data.beneficiaries ?? r.data.data ?? [])).catch(() => {});
@@ -115,7 +131,7 @@ export default function SendPage() {
       setOtpId(otpRes.data.data?.otpId ?? otpRes.data.otpId);
       setTransfer(tx);
     } catch (err) {
-      toast.error(err?.response?.data?.message ?? 'Failed to initiate transfer.');
+      toast.error(err?.response?.data?.error ?? err?.response?.data?.message ?? 'Failed to initiate transfer.');
     }
   };
 

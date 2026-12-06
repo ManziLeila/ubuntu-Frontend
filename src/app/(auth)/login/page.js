@@ -50,6 +50,17 @@ export default function LoginPage() {
       const { data } = await api.post('/api/v1/auth/google', { idToken: credentialResponse.credential });
       setSession(data.accessToken, data.user);
       toast.success(`Welcome, ${data.user.name}!`);
+      // Clients must complete KYC and wait for admin approval before sending money
+      if (data.user.role === 'client' && (data.isNewUser || data.kycRequired)) {
+        if (data.isNewUser || data.kycStatus === 'NOT_STARTED' || data.kycStatus === 'PENDING' || data.kycStatus === 'REJECTED' || data.kycStatus === 'REQUIRES_DOCS') {
+          toast('Complete KYC verification to unlock transfers.');
+          router.push('/client/kyc');
+          return;
+        }
+        if (data.kycStatus === 'UNDER_REVIEW') {
+          toast('Your KYC is under admin review.');
+        }
+      }
       router.push(ROLE_DASHBOARDS[data.user.role] ?? '/');
     } catch (err) {
       toast.error(err?.response?.data?.error ?? 'Google login failed');
