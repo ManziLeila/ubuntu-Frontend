@@ -207,7 +207,7 @@ export default function SuperUsersPage() {
                     <td className="px-4 py-3 font-medium text-gray-900">{u.name}</td>
                     <td className="px-4 py-3 text-gray-600">{u.email}</td>
                     <td className="px-4 py-3"><Badge variant={ROLE_BADGE[u.role] ?? 'default'} size="sm">{u.role}</Badge></td>
-                    <td className="px-4 py-3"><Badge variant={u.status === 'suspended' ? 'danger' : u.status === 'pending' ? 'warning' : 'success'} size="sm">{u.status ?? 'active'}</Badge></td>
+                    <td className="px-4 py-3"><Badge variant={u.status === 'suspended' ? 'danger' : (u.status === 'pending' || u.status === 'pending_kyc') ? 'warning' : 'success'} size="sm">{u.status ?? 'active'}</Badge></td>
                     <td className="px-4 py-3 text-gray-500">{u.country}</td>
                     <td className="px-4 py-3 text-gray-400">{format(new Date(u.createdAt), 'dd MMM yy')}</td>
                     <td className="px-4 py-3">
