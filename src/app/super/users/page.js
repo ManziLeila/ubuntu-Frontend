@@ -57,20 +57,29 @@ export default function SuperUsersPage() {
       } else if (confirmAction.type === 'role') {
         await api.put(`/api/v1/super/users/${confirmAction.userId}/role`, { role: confirmAction.newRole });
         toast.success(`Role changed to ${confirmAction.newRole}.`);
+      } else if (confirmAction.type === 'delete') {
+        await api.delete(`/api/v1/super/users/${confirmAction.userId}`);
+        toast.success('User removed.');
       }
       setConfirmAction(null);
       load();
-    } catch (err) { toast.error(err?.response?.data?.message ?? 'Failed.'); }
+    } catch (err) {
+      toast.error(err?.response?.data?.error ?? err?.response?.data?.message ?? 'Failed.');
+    }
   };
 
   const confirmTitle = () => {
     if (!confirmAction) return '';
+    if (confirmAction.type === 'delete') return 'Remove this user?';
     if (confirmAction.type === 'role') return `Change role to "${confirmAction.newRole}"?`;
     return confirmAction.currentStatus === 'suspended' ? 'Unsuspend user?' : 'Suspend user?';
   };
 
   const confirmMessage = () => {
     if (!confirmAction) return '';
+    if (confirmAction.type === 'delete') {
+      return `This permanently removes access for ${confirmAction.userName || 'this user'} (${confirmAction.userEmail || ''}). Transfer history is kept; they can re-register with the same email.`;
+    }
     if (confirmAction.type === 'role') {
       return `This will change the user's role from "${confirmAction.currentRole}" to "${confirmAction.newRole}". The change takes effect immediately.`;
     }
@@ -82,11 +91,13 @@ export default function SuperUsersPage() {
   const confirmVariant = () => {
     if (!confirmAction) return 'default';
     if (confirmAction.type === 'role') return 'default';
+    if (confirmAction.type === 'delete') return 'danger';
     return confirmAction.currentStatus === 'suspended' ? 'default' : 'danger';
   };
 
   const confirmLabel = () => {
     if (!confirmAction) return 'Confirm';
+    if (confirmAction.type === 'delete') return 'Remove User';
     if (confirmAction.type === 'role') return 'Change Role';
     return confirmAction.currentStatus === 'suspended' ? 'Unsuspend' : 'Suspend';
   };
@@ -147,6 +158,18 @@ export default function SuperUsersPage() {
                         >
                           {ROLE_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}
                         </select>
+
+                        <button
+                          onClick={() => setConfirmAction({
+                            userId: u.id,
+                            type: 'delete',
+                            userName: u.name,
+                            userEmail: u.email,
+                          })}
+                          className="text-xs font-medium px-2.5 py-1 rounded-lg transition bg-gray-100 hover:bg-red-100 text-gray-600 hover:text-red-700"
+                        >
+                          Remove
+                        </button>
                       </div>
                     </td>
                   </tr>
