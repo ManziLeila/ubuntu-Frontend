@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import { api } from '../../../lib/api';
@@ -29,8 +29,9 @@ export default function SuperUsersPage() {
   const [role, setRole]     = useState('All');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState(() => new Set());
   const [confirmAction, setConfirmAction] = useState(null);
-  // { userId, type:'status'|'role', currentStatus?, newStatus?, currentRole?, newRole? }
+  // { userId, type:'status'|'role'|'delete'|'bulk-delete', ... }
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -42,10 +43,35 @@ export default function SuperUsersPage() {
       const d = r.data.data ?? r.data;
       setUsers(Array.isArray(d) ? d : d.users ?? []);
       setTotal(d.total ?? 0);
+      setSelected(new Set());
     } catch { setUsers([]); } finally { setLoading(false); }
   }, [page, role, search]);
 
   useEffect(() => { load(); }, [load]);
+
+  const allSelected = users.length > 0 && users.every((u) => selected.has(u.id));
+  const selectedCount = selected.size;
+  const selectedUsers = useMemo(
+    () => users.filter((u) => selected.has(u.id)),
+    [users, selected],
+  );
+
+  const toggleOne = (id) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    if (allSelected) {
+      setSelected(new Set());
+      return;
+    }
+    setSelected(new Set(users.map((u) => u.id)));
+  };
 
   const doAction = async () => {
     if (!confirmAction) return;
@@ -60,6 +86,13 @@ export default function SuperUsersPage() {
       } else if (confirmAction.type === 'delete') {
         await api.delete(`/api/v1/super/users/${confirmAction.userId}`);
         toast.success('User removed.');
+      } else if (confirmAction.type === 'bulk-delete') {
+        const { data } = await api.post('/api/v1/super/users/bulk-delete', { ids: confirmAction.ids });
+        const removed = data.deleted ?? 0;
+        const skipped = data.skipped?.length ?? 0;
+        if (removed) toast.success(`Removed ${removed} user${removed === 1 ? '' : 's'}.`);
+        if (skipped) toast.error(`${skipped} could not be removed (e.g. your own account).`);
+        setSelected(new Set());
       }
       setConfirmAction(null);
       load();
@@ -70,6 +103,7 @@ export default function SuperUsersPage() {
 
   const confirmTitle = () => {
     if (!confirmAction) return '';
+    if (confirmAction.type === 'bulk-delete') return `Remove ${confirmAction.ids.length} users?`;
     if (confirmAction.type === 'delete') return 'Remove this user?';
     if (confirmAction.type === 'role') return `Change role to "${confirmAction.newRole}"?`;
     return confirmAction.currentStatus === 'suspended' ? 'Unsuspend user?' : 'Suspend user?';
@@ -77,6 +111,11 @@ export default function SuperUsersPage() {
 
   const confirmMessage = () => {
     if (!confirmAction) return '';
+    if (confirmAction.type === 'bulk-delete') {
+      const names = (confirmAction.names || []).slice(0, 5).join(', ');
+      const extra = confirmAction.ids.length > 5 ? ` and ${confirmAction.ids.length - 5} more` : '';
+      return `This removes access for: ${names}${extra}. Transfer history is kept; they can re-register with the same email.`;
+    }
     if (confirmAction.type === 'delete') {
       return `This permanently removes access for ${confirmAction.userName || 'this user'} (${confirmAction.userEmail || ''}). Transfer history is kept; they can re-register with the same email.`;
     }
@@ -91,12 +130,13 @@ export default function SuperUsersPage() {
   const confirmVariant = () => {
     if (!confirmAction) return 'default';
     if (confirmAction.type === 'role') return 'default';
-    if (confirmAction.type === 'delete') return 'danger';
+    if (confirmAction.type === 'delete' || confirmAction.type === 'bulk-delete') return 'danger';
     return confirmAction.currentStatus === 'suspended' ? 'default' : 'danger';
   };
 
   const confirmLabel = () => {
     if (!confirmAction) return 'Confirm';
+    if (confirmAction.type === 'bulk-delete') return `Remove ${confirmAction.ids.length}`;
     if (confirmAction.type === 'delete') return 'Remove User';
     if (confirmAction.type === 'role') return 'Change Role';
     return confirmAction.currentStatus === 'suspended' ? 'Unsuspend' : 'Suspend';
@@ -104,7 +144,22 @@ export default function SuperUsersPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">All Users</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h1 className="text-2xl font-bold text-gray-900">All Users</h1>
+        {selectedCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setConfirmAction({
+              type: 'bulk-delete',
+              ids: [...selected],
+              names: selectedUsers.map((u) => u.name || u.email),
+            })}
+            className="text-sm font-medium px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white transition"
+          >
+            Remove selected ({selectedCount})
+          </button>
+        )}
+      </div>
       <div className="flex flex-col sm:flex-row gap-3">
         <input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
           placeholder="Name, email…"
@@ -122,13 +177,33 @@ export default function SuperUsersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-100">
-                <tr>{['Name', 'Email', 'Role', 'Status', 'Country', 'Joined', 'Actions'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">{h}</th>
-                ))}</tr>
+                <tr>
+                  <th className="px-4 py-3 w-10">
+                    <input
+                      type="checkbox"
+                      checked={allSelected}
+                      onChange={toggleAll}
+                      aria-label="Select all users on this page"
+                      className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                    />
+                  </th>
+                  {['Name', 'Email', 'Role', 'Status', 'Country', 'Joined', 'Actions'].map(h => (
+                    <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">{h}</th>
+                  ))}
+                </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {users.map(u => (
-                  <tr key={u.id} className="hover:bg-gray-50">
+                  <tr key={u.id} className={`hover:bg-gray-50 ${selected.has(u.id) ? 'bg-brand-50/40' : ''}`}>
+                    <td className="px-4 py-3">
+                      <input
+                        type="checkbox"
+                        checked={selected.has(u.id)}
+                        onChange={() => toggleOne(u.id)}
+                        aria-label={`Select ${u.name || u.email}`}
+                        className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                      />
+                    </td>
                     <td className="px-4 py-3 font-medium text-gray-900">{u.name}</td>
                     <td className="px-4 py-3 text-gray-600">{u.email}</td>
                     <td className="px-4 py-3"><Badge variant={ROLE_BADGE[u.role] ?? 'default'} size="sm">{u.role}</Badge></td>
@@ -137,14 +212,12 @@ export default function SuperUsersPage() {
                     <td className="px-4 py-3 text-gray-400">{format(new Date(u.createdAt), 'dd MMM yy')}</td>
                     <td className="px-4 py-3">
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-                        {/* Suspend / Unsuspend */}
                         <button
                           onClick={() => setConfirmAction({ userId: u.id, type: 'status', currentStatus: u.status ?? 'active' })}
                           className={`text-xs font-medium px-2.5 py-1 rounded-lg transition ${u.status === 'suspended' ? 'bg-green-100 hover:bg-green-200 text-green-700' : 'bg-red-100 hover:bg-red-200 text-red-700'}`}>
                           {u.status === 'suspended' ? 'Unsuspend' : 'Suspend'}
                         </button>
 
-                        {/* Role change select */}
                         <select
                           value={u.role}
                           onChange={e => {
