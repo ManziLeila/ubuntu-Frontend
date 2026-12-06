@@ -15,7 +15,7 @@ export default function PaymentIntelligencePage() {
       const { data } = await api.get('/api/v1/intelligence/payments/health');
       setSamples(Array.isArray(data) ? data : []);
     } catch (err) {
-      toast.error(err?.response?.data?.error || 'Failed to load rail health');
+      toast.error(err?.response?.data?.error || 'Failed to load payment health');
     } finally {
       setLoading(false);
     }
@@ -28,7 +28,7 @@ export default function PaymentIntelligencePage() {
     try {
       const { data } = await api.post('/api/v1/intelligence/payments/refresh');
       setRails(data.rails || []);
-      toast.success('Rail health refreshed (recommendation only)');
+      toast.success('Payment metrics updated');
       await load();
     } catch (err) {
       toast.error(err?.response?.data?.error || 'Refresh failed');
@@ -43,11 +43,11 @@ export default function PaymentIntelligencePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">A3 · Payment Intelligence</h1>
-          <p className="text-sm text-gray-500">Rail health &amp; recommendations. No unilateral route switch or payout by AI.</p>
+          <h1 className="text-2xl font-bold text-gray-900">Payments</h1>
+          <p className="text-sm text-gray-500">Monitor payout rails, callbacks, and service performance.</p>
         </div>
         <button type="button" onClick={refresh} disabled={refreshing} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-50">
-          {refreshing ? 'Refreshing…' : 'Refresh 24h metrics'}
+          {refreshing ? 'Refreshing…' : 'Refresh metrics'}
         </button>
       </div>
 
@@ -59,7 +59,7 @@ export default function PaymentIntelligencePage() {
               <p className="text-sm">Payout success: <strong>{r.payoutSuccessPct}%</strong></p>
               <p className="text-sm">Callback completeness: <strong>{r.callbackCompletenessPct}%</strong></p>
               <p className="text-sm">Avg credit latency: <strong>{r.avgCreditLatencyMs} ms</strong></p>
-              <p className="text-xs text-gray-500">{r.recommendation}</p>
+              {r.recommendation && <p className="text-xs text-gray-500">{r.recommendation}</p>}
             </div>
           ))}
         </div>

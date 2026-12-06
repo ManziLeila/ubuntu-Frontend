@@ -12,9 +12,9 @@ export default function FraudIntelligencePage() {
     try {
       const { data } = await api.post('/api/v1/intelligence/fraud/shadow-batch', { limit: 50 });
       setResult(data);
-      toast.success(`Shadow-scored ${data.scored} transfers`);
+      toast.success(`Scored ${data.scored} transfers`);
     } catch (err) {
-      toast.error(err?.response?.data?.error || 'Shadow batch failed');
+      toast.error(err?.response?.data?.error || 'Risk scan failed');
     } finally {
       setRunning(false);
     }
@@ -24,16 +24,12 @@ export default function FraudIntelligencePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">A4 · Fraud &amp; Transaction Risk</h1>
-          <p className="text-sm text-gray-500">Shadow mode scoring. No autonomous freeze, restriction, or fund diversion.</p>
+          <h1 className="text-2xl font-bold text-gray-900">Fraud risk</h1>
+          <p className="text-sm text-gray-500">Scan recent transfers for unusual patterns and risk signals.</p>
         </div>
         <button type="button" onClick={runBatch} disabled={running} className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-50">
-          {running ? 'Scoring…' : 'Run shadow batch'}
+          {running ? 'Scanning…' : 'Run risk scan'}
         </button>
-      </div>
-
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
-        Scores are proposals for MLRO/Ops review. Material interventions remain human-controlled.
       </div>
 
       {result && (
@@ -45,8 +41,8 @@ export default function FraudIntelligencePage() {
             <thead>
               <tr className="text-left text-gray-500">
                 <th className="px-4 py-2">Transfer</th>
-                <th className="px-4 py-2">Shadow score</th>
-                <th className="px-4 py-2">Reasons</th>
+                <th className="px-4 py-2">Risk score</th>
+                <th className="px-4 py-2">Signals</th>
               </tr>
             </thead>
             <tbody>

@@ -16,5 +16,5 @@ export default function IntelligenceLayout({ children }) {
     }
   }, [isLoading, user, router]);
 
-  return <DashboardLayout title="Ubuntu Intelligence">{children}</DashboardLayout>;
+  return <DashboardLayout title="Operations">{children}</DashboardLayout>;
 }

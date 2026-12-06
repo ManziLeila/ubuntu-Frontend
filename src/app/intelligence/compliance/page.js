@@ -14,7 +14,7 @@ export default function ComplianceIntelligencePage() {
       const { data } = await api.get('/api/v1/intelligence/compliance/workqueue');
       setQueue(data);
     } catch (err) {
-      toast.error(err?.response?.data?.error || 'Failed to load workqueue');
+      toast.error(err?.response?.data?.error || 'Failed to load compliance queue');
     } finally {
       setLoading(false);
     }
@@ -26,9 +26,9 @@ export default function ComplianceIntelligencePage() {
     try {
       const { data } = await api.post(`/api/v1/intelligence/compliance/kyc/${id}/summarise`);
       setSummary(data);
-      toast.success('Draft summary ready — MLRO must decide');
+      toast.success('Case summary ready');
     } catch (err) {
-      toast.error(err?.response?.data?.error || 'Summarise failed');
+      toast.error(err?.response?.data?.error || 'Summary failed');
     }
   };
 
@@ -37,8 +37,8 @@ export default function ComplianceIntelligencePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">A2 · Compliance Intelligence</h1>
-        <p className="text-sm text-gray-500">Drafts &amp; triage only. No KYC approval, sanctions clearance, or STR filing by AI.</p>
+        <h1 className="text-2xl font-bold text-gray-900">Compliance</h1>
+        <p className="text-sm text-gray-500">KYC queue, screening status, and case summaries for review.</p>
       </div>
 
       <section className="bg-white border border-gray-200 rounded-xl overflow-hidden">
@@ -59,7 +59,7 @@ export default function ComplianceIntelligencePage() {
                 <td className="px-4 py-2">{k.status}</td>
                 <td className="px-4 py-2">{k.riskLevel} ({k.riskScore})</td>
                 <td className="px-4 py-2">
-                  <button type="button" className="text-brand-600 text-xs" onClick={() => summarise(k.id)}>AI summarise</button>
+                  <button type="button" className="text-brand-600 text-xs" onClick={() => summarise(k.id)}>Summarise case</button>
                 </td>
               </tr>
             ))}
@@ -72,11 +72,8 @@ export default function ComplianceIntelligencePage() {
 
       {summary && (
         <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold text-gray-900">Draft case summary</h2>
+          <h2 className="font-semibold text-gray-900">Case summary</h2>
           <p className="text-sm text-gray-600">{summary.summary?.draftNarrative}</p>
-          <pre className="text-xs overflow-auto bg-gray-50 p-3 rounded-lg max-h-64">
-            {JSON.stringify(summary.summary, null, 2)}
-          </pre>
         </section>
       )}
 

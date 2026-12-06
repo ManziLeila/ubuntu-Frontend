@@ -54,7 +54,7 @@ export default function SettlementIntelligencePage() {
   };
 
   const resolveException = async (id) => {
-    const resolution = window.prompt('Resolution note (Finance/Ops sign-off):');
+    const resolution = window.prompt('Add a resolution note:');
     if (!resolution) return;
     try {
       await api.post(`/api/v1/intelligence/settlement/exceptions/${id}/resolve`, { resolution });
@@ -71,8 +71,8 @@ export default function SettlementIntelligencePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">A1 · Settlement Intelligence</h1>
-          <p className="text-sm text-gray-500">Exact match first. No autonomous ledger posting or payment release.</p>
+          <h1 className="text-2xl font-bold text-gray-900">Settlement</h1>
+          <p className="text-sm text-gray-500">Match collections, ledger entries, and payout confirmations.</p>
         </div>
         <button
           type="button"
@@ -80,13 +80,13 @@ export default function SettlementIntelligencePage() {
           disabled={running}
           className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-50"
         >
-          {running ? 'Running…' : 'Run matching batch'}
+          {running ? 'Running…' : 'Run reconciliation'}
         </button>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-gray-200 rounded-xl p-4">
-          <p className="text-xs text-gray-500">Proposed matches</p>
+          <p className="text-xs text-gray-500">Pending matches</p>
           <p className="text-xl font-bold">{kpis?.proposedMatches ?? 0}</p>
         </div>
         <div className="bg-white border border-gray-200 rounded-xl p-4">
@@ -100,12 +100,11 @@ export default function SettlementIntelligencePage() {
         <div className="bg-white border border-gray-200 rounded-xl p-4">
           <p className="text-xs text-gray-500">Coverage</p>
           <p className="text-xl font-bold">{kpis?.autoMatchCoveragePct ?? 0}%</p>
-          <p className="text-[11px] text-gray-400 mt-1">{kpis?.precisionTarget}</p>
         </div>
       </div>
 
       <section className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-gray-100 font-semibold">Proposed matches</div>
+        <div className="px-4 py-3 border-b border-gray-100 font-semibold">Pending matches</div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
